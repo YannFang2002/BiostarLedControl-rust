@@ -1,6 +1,6 @@
 # BiostarLedControl Rust 重写工程
 
-本目录是面向 BIOSTAR B650MP-E PRO、BIOS 5.41 的 Rust 重写工程。完整范围、阶段和验收标准见 [PLAN.md](PLAN.md)。当前完成 P0 工程基线和 P1 只读 CLI 的离线实现，P1 管理员真机只读验收与 P2–P8 尚未完成。
+本目录是面向 BIOSTAR B650MP-E PRO、BIOS 5.41 的 Rust 重写工程。完整范围、阶段和验收标准见 [PLAN.md](PLAN.md)。当前完成 P0 工程基线、P1 只读 CLI 离线实现、P3 灯控核心和 P5 播放与配置核心。P1 管理员真机只读验收、P2/P4/P6–P8 以及真实设备联调尚未完成。
 
 ## 当前命令
 
@@ -25,7 +25,7 @@ cargo build --workspace --release --locked --target x86_64-pc-windows-msvc
 
 `scripts\check.ps1` 依次运行格式检查、Clippy、工作区测试和 Release 构建。默认测试只使用内存里的寄存器替身，不访问 SMBus、灯控寄存器、用户配置或登录任务。
 
-当前测试覆盖 4,000 帧灯效参考数据、寄存器写入顺序与故障回滚、CLI 参数和退出码、兼容性判断以及 PawnIO 返回结果校验。
+当前测试覆盖 4,000 帧灯效参考数据、寄存器写入顺序与故障回滚、CLI 参数和退出码、兼容性判断、PawnIO 返回结果校验，以及串行播放、双区帧合并、慢设备和失败路径、旧配置读写及退出等待。播放与配置测试只使用模拟设备和临时目录。
 
 ## 控制器只读读取准备
 
@@ -35,4 +35,4 @@ cargo build --workspace --release --locked --target x86_64-pc-windows-msvc
 
 ## 当前验证状态
 
-P0 工程初始化、离线测试、格式检查、Clippy 和 Release 构建已完成。普通权限下的 `probe`、帮助、参数错误和管理员权限错误路径可以验证。目标主板上的管理员只读双区比对尚未执行，因此尚未进入可写 CLI 和后续桌面阶段。
+P0 工程初始化、离线测试、格式检查、Clippy 和 Release 构建已完成。普通权限下的 `probe`、帮助、参数错误和管理员权限错误路径可以验证。目标主板上的管理员只读双区比对尚未执行，因此尚未进入可写 CLI 和桌面实现阶段。

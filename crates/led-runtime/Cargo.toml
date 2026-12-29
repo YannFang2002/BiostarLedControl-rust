@@ -5,3 +5,6 @@ edition.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+led-core = { path = "../led-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }

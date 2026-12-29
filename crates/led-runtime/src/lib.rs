@@ -1,1 +1,9 @@
-//! 运行时接口占位。播放、配置和设备事务将在 P5 阶段接入。
+pub mod playback;
+pub mod profile;
+mod scheduler;
+
+pub use playback::{
+    ApplyOutcome, Clock, FRAME_INTERVAL, LightingDevice, PlaybackHandle, PlaybackRuntime,
+    RuntimeSnapshot, SystemClock,
+};
+pub use profile::{LightingProfiles, SavedLighting};
