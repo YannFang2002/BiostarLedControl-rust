@@ -1,0 +1,25 @@
+{
+  "checkedAtUtc": "2026-12-29T14:12:32.5719187+00:00",
+  "completedAtUtc": "2026-12-29T14:12:32.8480062+00:00",
+  "administrator": true,
+  "rustExitCodeFirst": 0,
+  "rustExitCodeSecond": 0,
+  "rustExecutable": "D:\\02_LocalWorkSpace\\Project\\BiostarLedControl\\coding\\BiostarLedControl-rust\\target\\x86_64-pc-windows-msvc\\release\\BiostarLedControl.exe",
+  "rustExecutableSha256": "6FBB79191825F63F70F9300940A7DC17DB2CC7282DED2066FCB82C6CCF4D6976",
+  "rustModuleSha256": "91F9B4B1C39E3D399CE48477A89D8F6BD3E58A2241064A4DAEC3A1513DFF56E5",
+  "oldProcessSamePid": true,
+  "oldProcessSameStartTime": true,
+  "oldProcessStillRunning": true,
+  "formalConfigSha256Before": "FF6684A86F7F44EF86703EEC2049D0D28570CFBED0F8196DA75044AB7E6E9E20",
+  "formalConfigSha256After": "FF6684A86F7F44EF86703EEC2049D0D28570CFBED0F8196DA75044AB7E6E9E20",
+  "formalConfigUnchanged": true,
+  "oldStatesStable": true,
+  "rustMatchesOldFirst": true,
+  "rustMatchesOldSecond": true,
+  "writesIssuedByHarness": 0,
+  "notes": [
+    "Harness invokes only LedController.Read for RgbHeader and Io.",
+    "Rust invokes only BiostarLedControl.exe probe --controller.",
+    "No process was stopped or restarted and no scheduled task was modified."
+  ]
+}

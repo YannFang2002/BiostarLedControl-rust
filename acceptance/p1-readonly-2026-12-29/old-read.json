@@ -1,0 +1,47 @@
+{
+  "checkedAtUtc": "2026-12-29T14:12:32.5719187+00:00",
+  "oldProcessId": 18124,
+  "oldProcessPath": "D:\\02_LocalWorkSpace\\Project\\BiostarLedControl\\outputs\\BiostarLedControl-win-x64\\BiostarLedControl.Desktop.exe",
+  "oldCoreDll": "D:\\02_LocalWorkSpace\\Project\\BiostarLedControl\\outputs\\BiostarLedControl-win-x64\\BiostarLedControl.Core.dll",
+  "oldCoreSha256": "24388F937B6A204F3F8D11CF8D53C881AEEF0302A5B98AF0BD6BBA692F26ED73",
+  "oldModuleSha256": "91F9B4B1C39E3D399CE48477A89D8F6BD3E58A2241064A4DAEC3A1513DFF56E5",
+  "invokedMethod": "BiostarLedControl.LedState Read(BiostarLedControl.LedZone)",
+  "board": {
+    "manufacturer": "BIOSTAR Group",
+    "model": "B650MP-E PRO",
+    "biosVersion": "5.41",
+    "vividRunning": false
+  },
+  "first": [
+    {
+      "id": "led-h1",
+      "enabled": false,
+      "mode": 129,
+      "color": "AD91FF",
+      "isSolid": true
+    },
+    {
+      "id": "led-io",
+      "enabled": false,
+      "mode": 137,
+      "color": "4B1473",
+      "isSolid": true
+    }
+  ],
+  "second": [
+    {
+      "id": "led-h1",
+      "enabled": false,
+      "mode": 129,
+      "color": "AD91FF",
+      "isSolid": true
+    },
+    {
+      "id": "led-io",
+      "enabled": false,
+      "mode": 137,
+      "color": "4B1473",
+      "isSolid": true
+    }
+  ]
+}
