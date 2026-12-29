@@ -77,6 +77,7 @@
 已生成 ../../outputs/BiostarLedControl-rust-win-x64/ 和 ZIP。包内包含 BiostarLedControl.exe、BiostarLedControl.Desktop.exe、SmbusPIIX4.bin、中文说明、PawnIO LGPL 文本、Rust 依赖声明、字体许可和 PE 依赖转储。桌面 PE 清单为 requireAdministrator 与 PerMonitorV2，CLI 为普通权限清单。包内程序不导入 .NET host 组件。
 
 包元数据见 ../../outputs/BiostarLedControl-rust-win-x64/package-metadata.json。
+当前 ZIP SHA-256 为 927B2BE3B9BCD969EDF635B88EAFEAA2A09864D70FB026F67DCCE22886FD7F60。ZIP 中包含 12 个文件，包元数据不再写入易失的 ZIP 自身哈希。
 
 ## 未完成或需用户确认
 
