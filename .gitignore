@@ -1,4 +1,5 @@
 /target/
+/target-simulation/
 /artifacts/
 *.pdb
 *.dmp

@@ -1,0 +1,4818 @@
+{
+  "startedUtc": "2026-12-29T17:30:24.6030078Z",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "logicalProcessors": 16,
+  "warmupSeconds": 12,
+  "sampleSeconds": 30,
+  "openCloseCycles": 20,
+  "rustSha256": "199886E7AA215A27C8DB09FEA1172FD5FDCA7EB4A4A6361E859C7E59DEB2A0EF",
+  "wpfAssemblySha256": "BD5FE5EBA3ABFD405E0F68BA1BB879674ABE708B0896D086C0DCDDB4C55F6251",
+  "referenceCommit": "1a95c9c1b96a63c3c029f4d5d936c5a865f9a647",
+  "runs": [
+    {
+      "build": "Csharp",
+      "scenario": "static-tray",
+      "startupMs": 340.64,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "start": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 296.875,
+        "workingSet": 75657216,
+        "privateWorkingSet": 12460032,
+        "privateBytes": 17817600,
+        "handles": 406,
+        "threads": 17
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 296.875,
+          "workingSet": 75722752,
+          "privateWorkingSet": 12492800,
+          "privateBytes": 17850368,
+          "handles": 406,
+          "threads": 17,
+          "wallMs": 1012.33
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75722752,
+          "privateWorkingSet": 12492800,
+          "privateBytes": 17850368,
+          "handles": 406,
+          "threads": 17,
+          "wallMs": 2010.5
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75722752,
+          "privateWorkingSet": 12492800,
+          "privateBytes": 17850368,
+          "handles": 406,
+          "threads": 17,
+          "wallMs": 3011.85
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75722752,
+          "privateWorkingSet": 12492800,
+          "privateBytes": 17850368,
+          "handles": 406,
+          "threads": 17,
+          "wallMs": 4022.34
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 5020.96
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 6021.04
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 7011.79
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 8027.78
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 9026.64
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 10026.92
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 11026.57
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 12013.58
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 13019.22
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 14006.27
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 15009.31
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 16009.86
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75681792,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 403,
+          "threads": 16,
+          "wallMs": 17009.79
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75685888,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 404,
+          "threads": 16,
+          "wallMs": 18006.0
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75685888,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17788928,
+          "handles": 404,
+          "threads": 16,
+          "wallMs": 19013.65
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75685888,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17784832,
+          "handles": 407,
+          "threads": 16,
+          "wallMs": 20031.79
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75685888,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17784832,
+          "handles": 407,
+          "threads": 16,
+          "wallMs": 21017.53
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75685888,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17784832,
+          "handles": 407,
+          "threads": 16,
+          "wallMs": 22014.49
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75685888,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17784832,
+          "handles": 407,
+          "threads": 16,
+          "wallMs": 23015.06
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75685888,
+          "privateWorkingSet": 12443648,
+          "privateBytes": 17784832,
+          "handles": 407,
+          "threads": 16,
+          "wallMs": 24025.69
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75669504,
+          "privateWorkingSet": 12427264,
+          "privateBytes": 17756160,
+          "handles": 404,
+          "threads": 15,
+          "wallMs": 25018.03
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75669504,
+          "privateWorkingSet": 12427264,
+          "privateBytes": 17756160,
+          "handles": 404,
+          "threads": 15,
+          "wallMs": 26015.64
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75669504,
+          "privateWorkingSet": 12427264,
+          "privateBytes": 17756160,
+          "handles": 404,
+          "threads": 15,
+          "wallMs": 27025.72
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75669504,
+          "privateWorkingSet": 12427264,
+          "privateBytes": 17756160,
+          "handles": 404,
+          "threads": 15,
+          "wallMs": 28008.32
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75669504,
+          "privateWorkingSet": 12427264,
+          "privateBytes": 17756160,
+          "handles": 404,
+          "threads": 15,
+          "wallMs": 29013.0
+        },
+        {
+          "timeMs": 296.875,
+          "workingSet": 75669504,
+          "privateWorkingSet": 12427264,
+          "privateBytes": 17756160,
+          "handles": 404,
+          "threads": 15,
+          "wallMs": 30018.73
+        }
+      ],
+      "metrics": {
+        "cpuMs": 0.0,
+        "wallMs": 30018.73,
+        "cpuPercent": 0.0,
+        "transactions": 0,
+        "dual": 0,
+        "writes": 0,
+        "paints": null,
+        "workingSet": 75685751.47,
+        "privateWorkingSet": 12446924.8,
+        "privateBytes": 17789883.73,
+        "handles": 404.33,
+        "threads": 15.93
+      }
+    },
+    {
+      "build": "Rust",
+      "scenario": "static-tray",
+      "startupMs": 42.07,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 0,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "start": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 0,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 31.25,
+        "workingSet": 14622720,
+        "privateWorkingSet": 1638400,
+        "privateBytes": 2330624,
+        "handles": 185,
+        "threads": 7
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 0,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 1009.9
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 2014.69
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 3007.59
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 4008.25
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 5007.0
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 6022.9
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 7018.53
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 8010.24
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 9008.09
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 10009.57
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 11011.81
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 12016.02
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 13008.44
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 14007.16
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 15012.69
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 16016.24
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1638400,
+          "privateBytes": 2330624,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 17005.67
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 18006.64
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 19009.42
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 20016.9
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 21007.43
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 22012.16
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 23025.29
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 24011.02
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 25022.1
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 26023.32
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 27022.73
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 28013.13
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 29049.85
+        },
+        {
+          "timeMs": 31.25,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1581056,
+          "privateBytes": 2228224,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 30011.73
+        }
+      ],
+      "metrics": {
+        "cpuMs": 0.0,
+        "wallMs": 30011.73,
+        "cpuPercent": 0.0,
+        "transactions": 0,
+        "dual": 0,
+        "writes": 0,
+        "paints": 0,
+        "workingSet": 14597870.93,
+        "privateWorkingSet": 1613550.93,
+        "privateBytes": 2286250.67,
+        "handles": 185.0,
+        "threads": 5.7
+      }
+    },
+    {
+      "build": "Rust",
+      "scenario": "static-window",
+      "startupMs": 73.7,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 0,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "wakeMs": 210.38,
+      "start": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 2,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 156.25,
+        "workingSet": 53108736,
+        "privateWorkingSet": 23887872,
+        "privateBytes": 52166656,
+        "handles": 1110,
+        "threads": 28
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 2,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 1013.78
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 2018.54
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 3010.59
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 4011.32
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 5022.32
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 6010.35
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 7017.8
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 8011.37
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 9010.92
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 10013.56
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 11010.45
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 12009.69
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 13016.24
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 14016.84
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 15017.95
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 16016.76
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53108736,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1110,
+          "threads": 28,
+          "wallMs": 17010.14
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 18017.95
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 19017.17
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 20019.93
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 21013.46
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 22020.18
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 23010.35
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 24013.72
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 25019.91
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 26019.76
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 27016.73
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 28018.21
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 29021.6
+        },
+        {
+          "timeMs": 156.25,
+          "workingSet": 53112832,
+          "privateWorkingSet": 23887872,
+          "privateBytes": 52166656,
+          "handles": 1109,
+          "threads": 28,
+          "wallMs": 30010.03
+        }
+      ],
+      "metrics": {
+        "cpuMs": 0.0,
+        "wallMs": 30010.03,
+        "cpuPercent": 0.0,
+        "transactions": 0,
+        "dual": 0,
+        "writes": 0,
+        "paints": 0,
+        "workingSet": 53110510.93,
+        "privateWorkingSet": 23887872.0,
+        "privateBytes": 52166656.0,
+        "handles": 1109.57,
+        "threads": 28.0
+      }
+    },
+    {
+      "build": "Csharp",
+      "scenario": "static-window",
+      "startupMs": 437.55,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "wakeMs": 832.87,
+      "start": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 1500.0,
+        "workingSet": 155430912,
+        "privateWorkingSet": 50196480,
+        "privateBytes": 58478592,
+        "handles": 858,
+        "threads": 34
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155455488,
+          "privateWorkingSet": 50208768,
+          "privateBytes": 58490880,
+          "handles": 858,
+          "threads": 34,
+          "wallMs": 1020.4
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155455488,
+          "privateWorkingSet": 50208768,
+          "privateBytes": 58490880,
+          "handles": 858,
+          "threads": 34,
+          "wallMs": 2019.16
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155455488,
+          "privateWorkingSet": 50208768,
+          "privateBytes": 58490880,
+          "handles": 858,
+          "threads": 34,
+          "wallMs": 3014.54
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155455488,
+          "privateWorkingSet": 50208768,
+          "privateBytes": 58490880,
+          "handles": 858,
+          "threads": 34,
+          "wallMs": 4019.73
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155451392,
+          "privateWorkingSet": 50180096,
+          "privateBytes": 58449920,
+          "handles": 855,
+          "threads": 33,
+          "wallMs": 5012.57
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155451392,
+          "privateWorkingSet": 50180096,
+          "privateBytes": 58449920,
+          "handles": 855,
+          "threads": 33,
+          "wallMs": 6018.12
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155451392,
+          "privateWorkingSet": 50180096,
+          "privateBytes": 58449920,
+          "handles": 855,
+          "threads": 33,
+          "wallMs": 7007.68
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155451392,
+          "privateWorkingSet": 50180096,
+          "privateBytes": 58449920,
+          "handles": 858,
+          "threads": 33,
+          "wallMs": 8025.84
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155451392,
+          "privateWorkingSet": 50180096,
+          "privateBytes": 58449920,
+          "handles": 858,
+          "threads": 33,
+          "wallMs": 9020.29
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155451392,
+          "privateWorkingSet": 50180096,
+          "privateBytes": 58449920,
+          "handles": 858,
+          "threads": 33,
+          "wallMs": 10023.52
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155451392,
+          "privateWorkingSet": 50180096,
+          "privateBytes": 58449920,
+          "handles": 858,
+          "threads": 33,
+          "wallMs": 11010.73
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155435008,
+          "privateWorkingSet": 50163712,
+          "privateBytes": 58421248,
+          "handles": 855,
+          "threads": 32,
+          "wallMs": 12009.25
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155435008,
+          "privateWorkingSet": 50163712,
+          "privateBytes": 58421248,
+          "handles": 855,
+          "threads": 32,
+          "wallMs": 13021.49
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155435008,
+          "privateWorkingSet": 50163712,
+          "privateBytes": 58421248,
+          "handles": 855,
+          "threads": 32,
+          "wallMs": 14022.11
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155435008,
+          "privateWorkingSet": 50163712,
+          "privateBytes": 58421248,
+          "handles": 855,
+          "threads": 32,
+          "wallMs": 15019.04
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155435008,
+          "privateWorkingSet": 50163712,
+          "privateBytes": 58421248,
+          "handles": 855,
+          "threads": 32,
+          "wallMs": 16025.8
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155435008,
+          "privateWorkingSet": 50163712,
+          "privateBytes": 58421248,
+          "handles": 855,
+          "threads": 32,
+          "wallMs": 17017.77
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155402240,
+          "privateWorkingSet": 50163712,
+          "privateBytes": 58421248,
+          "handles": 855,
+          "threads": 32,
+          "wallMs": 18011.12
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155402240,
+          "privateWorkingSet": 50163712,
+          "privateBytes": 58421248,
+          "handles": 855,
+          "threads": 32,
+          "wallMs": 19023.8
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 20011.37
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 21009.68
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 22022.9
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 23020.6
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 24014.47
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 25012.77
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 26016.68
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 27025.12
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 28024.97
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 29024.59
+        },
+        {
+          "timeMs": 1500.0,
+          "workingSet": 155365376,
+          "privateWorkingSet": 50122752,
+          "privateBytes": 58339328,
+          "handles": 851,
+          "threads": 30,
+          "wallMs": 30023.18
+        }
+      ],
+      "metrics": {
+        "cpuMs": 0.0,
+        "wallMs": 30023.18,
+        "cpuPercent": 0.0,
+        "transactions": 0,
+        "dual": 0,
+        "writes": 0,
+        "paints": null,
+        "workingSet": 155413845.33,
+        "privateWorkingSet": 50158523.73,
+        "privateBytes": 58407185.07,
+        "handles": 854.33,
+        "threads": 31.77
+      }
+    },
+    {
+      "build": "Csharp",
+      "scenario": "static-closed",
+      "startupMs": 369.66,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "wakeMs": 1146.14,
+      "start": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 1578.125,
+        "workingSet": 156692480,
+        "privateWorkingSet": 50171904,
+        "privateBytes": 58122240,
+        "handles": 837,
+        "threads": 33
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156798976,
+          "privateWorkingSet": 50208768,
+          "privateBytes": 58159104,
+          "handles": 837,
+          "threads": 33,
+          "wallMs": 1026.03
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156798976,
+          "privateWorkingSet": 50208768,
+          "privateBytes": 58159104,
+          "handles": 837,
+          "threads": 33,
+          "wallMs": 2021.07
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156798976,
+          "privateWorkingSet": 50208768,
+          "privateBytes": 58159104,
+          "handles": 837,
+          "threads": 33,
+          "wallMs": 3039.03
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156798976,
+          "privateWorkingSet": 50208768,
+          "privateBytes": 58159104,
+          "handles": 837,
+          "threads": 33,
+          "wallMs": 4011.17
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156745728,
+          "privateWorkingSet": 50155520,
+          "privateBytes": 58093568,
+          "handles": 834,
+          "threads": 32,
+          "wallMs": 5017.43
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156753920,
+          "privateWorkingSet": 50159616,
+          "privateBytes": 58093568,
+          "handles": 837,
+          "threads": 32,
+          "wallMs": 6020.56
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156753920,
+          "privateWorkingSet": 50159616,
+          "privateBytes": 58093568,
+          "handles": 837,
+          "threads": 32,
+          "wallMs": 7018.69
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156753920,
+          "privateWorkingSet": 50159616,
+          "privateBytes": 58093568,
+          "handles": 837,
+          "threads": 32,
+          "wallMs": 8025.86
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156753920,
+          "privateWorkingSet": 50159616,
+          "privateBytes": 58093568,
+          "handles": 837,
+          "threads": 32,
+          "wallMs": 9021.12
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156737536,
+          "privateWorkingSet": 50143232,
+          "privateBytes": 58064896,
+          "handles": 834,
+          "threads": 31,
+          "wallMs": 10011.1
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156737536,
+          "privateWorkingSet": 50143232,
+          "privateBytes": 58064896,
+          "handles": 834,
+          "threads": 31,
+          "wallMs": 11010.64
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156737536,
+          "privateWorkingSet": 50143232,
+          "privateBytes": 58064896,
+          "handles": 834,
+          "threads": 31,
+          "wallMs": 12016.61
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156737536,
+          "privateWorkingSet": 50143232,
+          "privateBytes": 58064896,
+          "handles": 834,
+          "threads": 31,
+          "wallMs": 13018.72
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156737536,
+          "privateWorkingSet": 50143232,
+          "privateBytes": 58064896,
+          "handles": 834,
+          "threads": 31,
+          "wallMs": 14013.75
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156704768,
+          "privateWorkingSet": 50143232,
+          "privateBytes": 58064896,
+          "handles": 834,
+          "threads": 31,
+          "wallMs": 15023.82
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156704768,
+          "privateWorkingSet": 50143232,
+          "privateBytes": 58064896,
+          "handles": 834,
+          "threads": 31,
+          "wallMs": 16012.49
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156704768,
+          "privateWorkingSet": 50143232,
+          "privateBytes": 58064896,
+          "handles": 834,
+          "threads": 31,
+          "wallMs": 17017.12
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156704768,
+          "privateWorkingSet": 50143232,
+          "privateBytes": 58064896,
+          "handles": 834,
+          "threads": 31,
+          "wallMs": 18008.34
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156688384,
+          "privateWorkingSet": 50126848,
+          "privateBytes": 58023936,
+          "handles": 832,
+          "threads": 30,
+          "wallMs": 19014.01
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 20026.98
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 21012.71
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 22010.63
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 23021.01
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 24020.36
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 25017.8
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 26021.11
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 27022.6
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 28015.23
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 29014.71
+        },
+        {
+          "timeMs": 1593.75,
+          "workingSet": 156667904,
+          "privateWorkingSet": 50102272,
+          "privateBytes": 57982976,
+          "handles": 830,
+          "threads": 29,
+          "wallMs": 30015.66
+        }
+      ],
+      "metrics": {
+        "cpuMs": 15.625,
+        "wallMs": 30015.66,
+        "cpuPercent": 0.00325,
+        "transactions": 0,
+        "dual": 0,
+        "writes": 0,
+        "paints": null,
+        "workingSet": 156716646.4,
+        "privateWorkingSet": 50138999.47,
+        "privateBytes": 58050833.07,
+        "handles": 833.27,
+        "threads": 30.67
+      }
+    },
+    {
+      "build": "Rust",
+      "scenario": "static-closed",
+      "startupMs": 42.89,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 0,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "wakeMs": 186.92,
+      "start": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 2,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 140.625,
+        "workingSet": 28020736,
+        "privateWorkingSet": 4050944,
+        "privateBytes": 5783552,
+        "handles": 287,
+        "threads": 11
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 2,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 1005.46
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 2013.91
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 3014.43
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 4023.07
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 5015.44
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 6009.7
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 7020.08
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 8027.34
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 9018.0
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 10019.85
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 11022.57
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 12011.42
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 13025.05
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 14023.17
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28020736,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5783552,
+          "handles": 287,
+          "threads": 11,
+          "wallMs": 15013.32
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 16011.64
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 17026.7
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 18026.04
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 19022.79
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 20020.75
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 21016.59
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 22005.53
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 23015.03
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 24018.31
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 25014.01
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 26013.04
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 27023.19
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 28027.33
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 29024.62
+        },
+        {
+          "timeMs": 140.625,
+          "workingSet": 28024832,
+          "privateWorkingSet": 4050944,
+          "privateBytes": 5804032,
+          "handles": 286,
+          "threads": 11,
+          "wallMs": 30025.64
+        }
+      ],
+      "metrics": {
+        "cpuMs": 0.0,
+        "wallMs": 30025.64,
+        "cpuPercent": 0.0,
+        "transactions": 0,
+        "dual": 0,
+        "writes": 0,
+        "paints": 0,
+        "workingSet": 28022784.0,
+        "privateWorkingSet": 4050944.0,
+        "privateBytes": 5793792.0,
+        "handles": 286.5,
+        "threads": 11.0
+      }
+    },
+    {
+      "build": "Rust",
+      "scenario": "dynamic-tray",
+      "startupMs": 45.41,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 7,
+        "paints": 0,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "start": {
+        "stage": "status",
+        "transactions": 64,
+        "dual": 64,
+        "writes": 256,
+        "paints": 0,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 46.875,
+        "workingSet": 14622720,
+        "privateWorkingSet": 1617920,
+        "privateBytes": 2322432,
+        "handles": 185,
+        "threads": 7
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 222,
+        "dual": 222,
+        "writes": 878,
+        "paints": 0,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 1008.7
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 2014.0
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 3026.0
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 4011.79
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 5021.09
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 6008.69
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 7019.91
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 8007.16
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 9015.17
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 10030.65
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 11032.62
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 12022.57
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 13025.49
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 14010.77
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 15020.43
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 16016.3
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14622720,
+          "privateWorkingSet": 1617920,
+          "privateBytes": 2322432,
+          "handles": 185,
+          "threads": 7,
+          "wallMs": 17020.58
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 18013.59
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 19021.25
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 20010.83
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 21026.01
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 22026.27
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 23012.25
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 24008.98
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 25018.93
+        },
+        {
+          "timeMs": 46.875,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 26015.71
+        },
+        {
+          "timeMs": 62.5,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 27023.49
+        },
+        {
+          "timeMs": 62.5,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 28017.8
+        },
+        {
+          "timeMs": 62.5,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 29015.14
+        },
+        {
+          "timeMs": 62.5,
+          "workingSet": 14565376,
+          "privateWorkingSet": 1560576,
+          "privateBytes": 2220032,
+          "handles": 185,
+          "threads": 4,
+          "wallMs": 30028.84
+        }
+      ],
+      "metrics": {
+        "cpuMs": 15.625,
+        "wallMs": 30028.84,
+        "cpuPercent": 0.00325,
+        "transactions": 158,
+        "dual": 158,
+        "writes": 622,
+        "paints": 0,
+        "workingSet": 14597870.93,
+        "privateWorkingSet": 1593070.93,
+        "privateBytes": 2278058.67,
+        "handles": 185.0,
+        "threads": 5.7
+      }
+    },
+    {
+      "build": "Csharp",
+      "scenario": "dynamic-tray",
+      "startupMs": 318.14,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 7,
+        "paints": -1,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "start": {
+        "stage": "status",
+        "transactions": 59,
+        "dual": 59,
+        "writes": 235,
+        "paints": -1,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 468.75,
+        "workingSet": 78909440,
+        "privateWorkingSet": 14626816,
+        "privateBytes": 20111360,
+        "handles": 413,
+        "threads": 18
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 205,
+        "dual": 205,
+        "writes": 813,
+        "paints": -1,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 500.0,
+          "workingSet": 82366464,
+          "privateWorkingSet": 17969152,
+          "privateBytes": 23461888,
+          "handles": 413,
+          "threads": 18,
+          "wallMs": 1018.77
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 82374656,
+          "privateWorkingSet": 17977344,
+          "privateBytes": 23461888,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 2014.41
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 82382848,
+          "privateWorkingSet": 17985536,
+          "privateBytes": 23461888,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 3026.07
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 82411520,
+          "privateWorkingSet": 17997824,
+          "privateBytes": 23461888,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 4026.13
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 82432000,
+          "privateWorkingSet": 18018304,
+          "privateBytes": 23527424,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 5006.21
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 82440192,
+          "privateWorkingSet": 18026496,
+          "privateBytes": 23527424,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 6025.27
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 82448384,
+          "privateWorkingSet": 18034688,
+          "privateBytes": 23527424,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 7012.09
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 82456576,
+          "privateWorkingSet": 18042880,
+          "privateBytes": 23527424,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 8020.78
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 76734464,
+          "privateWorkingSet": 12308480,
+          "privateBytes": 17694720,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 9011.44
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 76746752,
+          "privateWorkingSet": 12320768,
+          "privateBytes": 17760256,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 10011.99
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 76759040,
+          "privateWorkingSet": 12333056,
+          "privateBytes": 17760256,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 11024.42
+        },
+        {
+          "timeMs": 500.0,
+          "workingSet": 76767232,
+          "privateWorkingSet": 12341248,
+          "privateBytes": 17760256,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 12018.76
+        },
+        {
+          "timeMs": 515.625,
+          "workingSet": 76824576,
+          "privateWorkingSet": 12369920,
+          "privateBytes": 18415616,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 13027.44
+        },
+        {
+          "timeMs": 515.625,
+          "workingSet": 76840960,
+          "privateWorkingSet": 12386304,
+          "privateBytes": 18415616,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 14015.86
+        },
+        {
+          "timeMs": 515.625,
+          "workingSet": 76853248,
+          "privateWorkingSet": 12398592,
+          "privateBytes": 18415616,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 15012.5
+        },
+        {
+          "timeMs": 531.25,
+          "workingSet": 76861440,
+          "privateWorkingSet": 12406784,
+          "privateBytes": 18481152,
+          "handles": 414,
+          "threads": 18,
+          "wallMs": 16006.82
+        },
+        {
+          "timeMs": 531.25,
+          "workingSet": 76869632,
+          "privateWorkingSet": 12406784,
+          "privateBytes": 18448384,
+          "handles": 411,
+          "threads": 17,
+          "wallMs": 17015.23
+        },
+        {
+          "timeMs": 531.25,
+          "workingSet": 76873728,
+          "privateWorkingSet": 12406784,
+          "privateBytes": 18448384,
+          "handles": 410,
+          "threads": 17,
+          "wallMs": 18017.84
+        },
+        {
+          "timeMs": 562.5,
+          "workingSet": 77180928,
+          "privateWorkingSet": 12705792,
+          "privateBytes": 18792448,
+          "handles": 413,
+          "threads": 18,
+          "wallMs": 19026.76
+        },
+        {
+          "timeMs": 562.5,
+          "workingSet": 77197312,
+          "privateWorkingSet": 12722176,
+          "privateBytes": 18792448,
+          "handles": 413,
+          "threads": 18,
+          "wallMs": 20018.48
+        },
+        {
+          "timeMs": 562.5,
+          "workingSet": 77201408,
+          "privateWorkingSet": 12726272,
+          "privateBytes": 18792448,
+          "handles": 413,
+          "threads": 18,
+          "wallMs": 21019.98
+        },
+        {
+          "timeMs": 562.5,
+          "workingSet": 77221888,
+          "privateWorkingSet": 12746752,
+          "privateBytes": 18857984,
+          "handles": 413,
+          "threads": 18,
+          "wallMs": 22006.08
+        },
+        {
+          "timeMs": 562.5,
+          "workingSet": 77160448,
+          "privateWorkingSet": 12685312,
+          "privateBytes": 18857984,
+          "handles": 413,
+          "threads": 18,
+          "wallMs": 23011.84
+        },
+        {
+          "timeMs": 562.5,
+          "workingSet": 77144064,
+          "privateWorkingSet": 12668928,
+          "privateBytes": 18821120,
+          "handles": 410,
+          "threads": 17,
+          "wallMs": 24015.14
+        },
+        {
+          "timeMs": 562.5,
+          "workingSet": 77160448,
+          "privateWorkingSet": 12685312,
+          "privateBytes": 18821120,
+          "handles": 410,
+          "threads": 17,
+          "wallMs": 25031.7
+        },
+        {
+          "timeMs": 578.125,
+          "workingSet": 77168640,
+          "privateWorkingSet": 12693504,
+          "privateBytes": 18821120,
+          "handles": 410,
+          "threads": 17,
+          "wallMs": 26010.71
+        },
+        {
+          "timeMs": 578.125,
+          "workingSet": 77180928,
+          "privateWorkingSet": 12705792,
+          "privateBytes": 18886656,
+          "handles": 410,
+          "threads": 17,
+          "wallMs": 27012.67
+        },
+        {
+          "timeMs": 578.125,
+          "workingSet": 77180928,
+          "privateWorkingSet": 12705792,
+          "privateBytes": 18886656,
+          "handles": 410,
+          "threads": 17,
+          "wallMs": 28016.94
+        },
+        {
+          "timeMs": 578.125,
+          "workingSet": 77201408,
+          "privateWorkingSet": 12726272,
+          "privateBytes": 18886656,
+          "handles": 410,
+          "threads": 17,
+          "wallMs": 29023.56
+        },
+        {
+          "timeMs": 578.125,
+          "workingSet": 77217792,
+          "privateWorkingSet": 12742656,
+          "privateBytes": 18886656,
+          "handles": 410,
+          "threads": 17,
+          "wallMs": 30011.26
+        }
+      ],
+      "metrics": {
+        "cpuMs": 109.375,
+        "wallMs": 30011.26,
+        "cpuPercent": 0.02278,
+        "transactions": 146,
+        "dual": 146,
+        "writes": 578,
+        "paints": null,
+        "workingSet": 78455330.13,
+        "privateWorkingSet": 14008183.47,
+        "privateBytes": 19855360.0,
+        "handles": 412.63,
+        "threads": 17.7
+      }
+    },
+    {
+      "build": "Csharp",
+      "scenario": "dynamic-window",
+      "startupMs": 312.5,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 7,
+        "paints": -1,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "wakeMs": 680.66,
+      "start": {
+        "stage": "status",
+        "transactions": 60,
+        "dual": 60,
+        "writes": 242,
+        "paints": -1,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 3296.875,
+        "workingSet": 151470080,
+        "privateWorkingSet": 41103360,
+        "privateBytes": 49168384,
+        "handles": 862,
+        "threads": 33
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 206,
+        "dual": 206,
+        "writes": 821,
+        "paints": -1,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 3406.25,
+          "workingSet": 158392320,
+          "privateWorkingSet": 47943680,
+          "privateBytes": 56193024,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 1009.8
+        },
+        {
+          "timeMs": 3546.875,
+          "workingSet": 158851072,
+          "privateWorkingSet": 48402432,
+          "privateBytes": 56651776,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 2027.34
+        },
+        {
+          "timeMs": 3625.0,
+          "workingSet": 159297536,
+          "privateWorkingSet": 48832512,
+          "privateBytes": 57110528,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 3014.81
+        },
+        {
+          "timeMs": 3703.125,
+          "workingSet": 159780864,
+          "privateWorkingSet": 49311744,
+          "privateBytes": 57573376,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 4020.81
+        },
+        {
+          "timeMs": 3750.0,
+          "workingSet": 160272384,
+          "privateWorkingSet": 49803264,
+          "privateBytes": 57966592,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 5026.41
+        },
+        {
+          "timeMs": 3828.125,
+          "workingSet": 160727040,
+          "privateWorkingSet": 50257920,
+          "privateBytes": 58425344,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 6021.98
+        },
+        {
+          "timeMs": 3890.625,
+          "workingSet": 161144832,
+          "privateWorkingSet": 50675712,
+          "privateBytes": 58818560,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 7009.31
+        },
+        {
+          "timeMs": 3968.75,
+          "workingSet": 154644480,
+          "privateWorkingSet": 44175360,
+          "privateBytes": 52232192,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 8016.0
+        },
+        {
+          "timeMs": 4031.25,
+          "workingSet": 155144192,
+          "privateWorkingSet": 44675072,
+          "privateBytes": 52752384,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 9023.11
+        },
+        {
+          "timeMs": 4156.25,
+          "workingSet": 155594752,
+          "privateWorkingSet": 45125632,
+          "privateBytes": 53211136,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 10022.38
+        },
+        {
+          "timeMs": 4265.625,
+          "workingSet": 156082176,
+          "privateWorkingSet": 45613056,
+          "privateBytes": 53665792,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 11017.09
+        },
+        {
+          "timeMs": 4296.875,
+          "workingSet": 157720576,
+          "privateWorkingSet": 47251456,
+          "privateBytes": 55488512,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 12005.89
+        },
+        {
+          "timeMs": 4406.25,
+          "workingSet": 156966912,
+          "privateWorkingSet": 46481408,
+          "privateBytes": 54587392,
+          "handles": 859,
+          "threads": 32,
+          "wallMs": 13010.14
+        },
+        {
+          "timeMs": 4453.125,
+          "workingSet": 158547968,
+          "privateWorkingSet": 48062464,
+          "privateBytes": 56340480,
+          "handles": 859,
+          "threads": 32,
+          "wallMs": 14004.08
+        },
+        {
+          "timeMs": 4546.875,
+          "workingSet": 159150080,
+          "privateWorkingSet": 48664576,
+          "privateBytes": 56913920,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 15012.65
+        },
+        {
+          "timeMs": 4609.375,
+          "workingSet": 159727616,
+          "privateWorkingSet": 49242112,
+          "privateBytes": 57499648,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 16006.93
+        },
+        {
+          "timeMs": 4640.625,
+          "workingSet": 160190464,
+          "privateWorkingSet": 49704960,
+          "privateBytes": 58003456,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 17020.43
+        },
+        {
+          "timeMs": 4687.5,
+          "workingSet": 160612352,
+          "privateWorkingSet": 50159616,
+          "privateBytes": 58392576,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 18006.16
+        },
+        {
+          "timeMs": 4718.75,
+          "workingSet": 161046528,
+          "privateWorkingSet": 50593792,
+          "privateBytes": 58851328,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 19022.45
+        },
+        {
+          "timeMs": 4750.0,
+          "workingSet": 160358400,
+          "privateWorkingSet": 49905664,
+          "privateBytes": 58064896,
+          "handles": 862,
+          "threads": 33,
+          "wallMs": 20006.53
+        },
+        {
+          "timeMs": 4843.75,
+          "workingSet": 161783808,
+          "privateWorkingSet": 50147328,
+          "privateBytes": 59801600,
+          "handles": 860,
+          "threads": 32,
+          "wallMs": 21025.46
+        },
+        {
+          "timeMs": 4937.5,
+          "workingSet": 162234368,
+          "privateWorkingSet": 51757056,
+          "privateBytes": 60198912,
+          "handles": 860,
+          "threads": 32,
+          "wallMs": 22018.5
+        },
+        {
+          "timeMs": 5015.625,
+          "workingSet": 161509376,
+          "privateWorkingSet": 51032064,
+          "privateBytes": 59076608,
+          "handles": 857,
+          "threads": 31,
+          "wallMs": 23008.97
+        },
+        {
+          "timeMs": 5109.375,
+          "workingSet": 163110912,
+          "privateWorkingSet": 52633600,
+          "privateBytes": 61091840,
+          "handles": 857,
+          "threads": 31,
+          "wallMs": 24026.73
+        },
+        {
+          "timeMs": 5187.5,
+          "workingSet": 162344960,
+          "privateWorkingSet": 51867648,
+          "privateBytes": 59932672,
+          "handles": 857,
+          "threads": 31,
+          "wallMs": 25017.12
+        },
+        {
+          "timeMs": 5218.75,
+          "workingSet": 163934208,
+          "privateWorkingSet": 53456896,
+          "privateBytes": 61890560,
+          "handles": 857,
+          "threads": 31,
+          "wallMs": 26027.51
+        },
+        {
+          "timeMs": 5296.875,
+          "workingSet": 164356096,
+          "privateWorkingSet": 53878784,
+          "privateBytes": 62349312,
+          "handles": 857,
+          "threads": 31,
+          "wallMs": 27021.92
+        },
+        {
+          "timeMs": 5328.125,
+          "workingSet": 164777984,
+          "privateWorkingSet": 54300672,
+          "privateBytes": 62746624,
+          "handles": 857,
+          "threads": 31,
+          "wallMs": 28019.83
+        },
+        {
+          "timeMs": 5375.0,
+          "workingSet": 165216256,
+          "privateWorkingSet": 54738944,
+          "privateBytes": 63205376,
+          "handles": 857,
+          "threads": 31,
+          "wallMs": 29023.68
+        },
+        {
+          "timeMs": 5406.25,
+          "workingSet": 165634048,
+          "privateWorkingSet": 55156736,
+          "privateBytes": 63598592,
+          "handles": 857,
+          "threads": 31,
+          "wallMs": 30015.37
+        }
+      ],
+      "metrics": {
+        "cpuMs": 2109.375,
+        "wallMs": 30015.37,
+        "cpuPercent": 0.43923,
+        "transactions": 146,
+        "dual": 146,
+        "writes": 579,
+        "paints": null,
+        "workingSet": 160305152.0,
+        "privateWorkingSet": 49795072.0,
+        "privateBytes": 58087833.6,
+        "handles": 860.33,
+        "threads": 32.33
+      }
+    },
+    {
+      "build": "Rust",
+      "scenario": "dynamic-window",
+      "startupMs": 43.5,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 7,
+        "paints": 0,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "wakeMs": 230.12,
+      "start": {
+        "stage": "status",
+        "transactions": 65,
+        "dual": 65,
+        "writes": 261,
+        "paints": 297,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "initial": {
+        "timeMs": 484.375,
+        "workingSet": 55238656,
+        "privateWorkingSet": 25899008,
+        "privateBytes": 54403072,
+        "handles": 1113,
+        "threads": 28
+      },
+      "end": {
+        "stage": "status",
+        "transactions": 223,
+        "dual": 223,
+        "writes": 885,
+        "paints": 1047,
+        "connected": 1,
+        "playing": 2,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Rainbow",
+        "warning": 0
+      },
+      "samples": [
+        {
+          "timeMs": 515.625,
+          "workingSet": 55267328,
+          "privateWorkingSet": 25927680,
+          "privateBytes": 54669312,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 1016.72
+        },
+        {
+          "timeMs": 578.125,
+          "workingSet": 54775808,
+          "privateWorkingSet": 25436160,
+          "privateBytes": 53682176,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 2014.9
+        },
+        {
+          "timeMs": 593.75,
+          "workingSet": 55451648,
+          "privateWorkingSet": 26112000,
+          "privateBytes": 54693888,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 3009.16
+        },
+        {
+          "timeMs": 593.75,
+          "workingSet": 55586816,
+          "privateWorkingSet": 26247168,
+          "privateBytes": 54939648,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 4024.02
+        },
+        {
+          "timeMs": 593.75,
+          "workingSet": 55431168,
+          "privateWorkingSet": 26091520,
+          "privateBytes": 54939648,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 5013.91
+        },
+        {
+          "timeMs": 593.75,
+          "workingSet": 55615488,
+          "privateWorkingSet": 26275840,
+          "privateBytes": 54820864,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 6020.89
+        },
+        {
+          "timeMs": 640.625,
+          "workingSet": 55140352,
+          "privateWorkingSet": 25800704,
+          "privateBytes": 54136832,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 7020.57
+        },
+        {
+          "timeMs": 703.125,
+          "workingSet": 55136256,
+          "privateWorkingSet": 25796608,
+          "privateBytes": 54317056,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 8011.74
+        },
+        {
+          "timeMs": 703.125,
+          "workingSet": 54976512,
+          "privateWorkingSet": 25636864,
+          "privateBytes": 54013952,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 9008.45
+        },
+        {
+          "timeMs": 781.25,
+          "workingSet": 54931456,
+          "privateWorkingSet": 25591808,
+          "privateBytes": 53907456,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 10018.1
+        },
+        {
+          "timeMs": 812.5,
+          "workingSet": 55242752,
+          "privateWorkingSet": 25903104,
+          "privateBytes": 54517760,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 11007.6
+        },
+        {
+          "timeMs": 859.375,
+          "workingSet": 55779328,
+          "privateWorkingSet": 26439680,
+          "privateBytes": 54939648,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 12021.83
+        },
+        {
+          "timeMs": 875.0,
+          "workingSet": 55832576,
+          "privateWorkingSet": 26492928,
+          "privateBytes": 54939648,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 13006.98
+        },
+        {
+          "timeMs": 921.875,
+          "workingSet": 54730752,
+          "privateWorkingSet": 25391104,
+          "privateBytes": 53665792,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 14023.94
+        },
+        {
+          "timeMs": 921.875,
+          "workingSet": 55160832,
+          "privateWorkingSet": 25821184,
+          "privateBytes": 54382592,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 15008.69
+        },
+        {
+          "timeMs": 953.125,
+          "workingSet": 55545856,
+          "privateWorkingSet": 26193920,
+          "privateBytes": 54439936,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 16022.53
+        },
+        {
+          "timeMs": 984.375,
+          "workingSet": 55525376,
+          "privateWorkingSet": 26173440,
+          "privateBytes": 54480896,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 17021.65
+        },
+        {
+          "timeMs": 1031.25,
+          "workingSet": 55468032,
+          "privateWorkingSet": 26112000,
+          "privateBytes": 54472704,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 18011.76
+        },
+        {
+          "timeMs": 1062.5,
+          "workingSet": 55521280,
+          "privateWorkingSet": 26165248,
+          "privateBytes": 54931456,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 19010.24
+        },
+        {
+          "timeMs": 1109.375,
+          "workingSet": 55607296,
+          "privateWorkingSet": 26251264,
+          "privateBytes": 54931456,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 20006.27
+        },
+        {
+          "timeMs": 1125.0,
+          "workingSet": 55463936,
+          "privateWorkingSet": 26107904,
+          "privateBytes": 54460416,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 21015.21
+        },
+        {
+          "timeMs": 1140.625,
+          "workingSet": 55463936,
+          "privateWorkingSet": 26107904,
+          "privateBytes": 54452224,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 22015.73
+        },
+        {
+          "timeMs": 1156.25,
+          "workingSet": 55615488,
+          "privateWorkingSet": 26259456,
+          "privateBytes": 54603776,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 23016.6
+        },
+        {
+          "timeMs": 1171.875,
+          "workingSet": 55713792,
+          "privateWorkingSet": 26353664,
+          "privateBytes": 54939648,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 24008.09
+        },
+        {
+          "timeMs": 1234.375,
+          "workingSet": 55472128,
+          "privateWorkingSet": 26112000,
+          "privateBytes": 54382592,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 25018.84
+        },
+        {
+          "timeMs": 1265.625,
+          "workingSet": 55574528,
+          "privateWorkingSet": 26214400,
+          "privateBytes": 54910976,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 26027.48
+        },
+        {
+          "timeMs": 1281.25,
+          "workingSet": 55582720,
+          "privateWorkingSet": 26222592,
+          "privateBytes": 54927360,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 27005.57
+        },
+        {
+          "timeMs": 1312.5,
+          "workingSet": 55361536,
+          "privateWorkingSet": 26001408,
+          "privateBytes": 54919168,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 28015.43
+        },
+        {
+          "timeMs": 1312.5,
+          "workingSet": 55369728,
+          "privateWorkingSet": 26009600,
+          "privateBytes": 54411264,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 29010.05
+        },
+        {
+          "timeMs": 1375.0,
+          "workingSet": 55296000,
+          "privateWorkingSet": 25935872,
+          "privateBytes": 54341632,
+          "handles": 1113,
+          "threads": 28,
+          "wallMs": 30023.22
+        }
+      ],
+      "metrics": {
+        "cpuMs": 890.625,
+        "wallMs": 30023.22,
+        "cpuPercent": 0.1854,
+        "transactions": 158,
+        "dual": 158,
+        "writes": 624,
+        "paints": 750,
+        "workingSet": 55388023.47,
+        "privateWorkingSet": 26039500.8,
+        "privateBytes": 54539059.2,
+        "handles": 1113.0,
+        "threads": 28.0
+      }
+    },
+    {
+      "build": "Rust",
+      "scenario": "cycles",
+      "startupMs": 42.49,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 0,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "before": {
+        "timeMs": 15.625,
+        "workingSet": 14598144,
+        "privateWorkingSet": 1617920,
+        "privateBytes": 2318336,
+        "handles": 183,
+        "threads": 7
+      },
+      "cycles": [
+        {
+          "cycle": 1,
+          "wakeMs": 176.14,
+          "opened": {
+            "timeMs": 156.25,
+            "workingSet": 53719040,
+            "privateWorkingSet": 24457216,
+            "privateBytes": 52645888,
+            "handles": 1109,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 171.875,
+            "workingSet": 33488896,
+            "privateWorkingSet": 9428992,
+            "privateBytes": 33746944,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 5,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "wakeMs": 110.39,
+          "opened": {
+            "timeMs": 250.0,
+            "workingSet": 58978304,
+            "privateWorkingSet": 29585408,
+            "privateBytes": 56344576,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 250.0,
+            "workingSet": 37621760,
+            "privateWorkingSet": 13541376,
+            "privateBytes": 36917248,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 10,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "wakeMs": 103.43,
+          "opened": {
+            "timeMs": 296.875,
+            "workingSet": 61870080,
+            "privateWorkingSet": 32464896,
+            "privateBytes": 56340480,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 312.5,
+            "workingSet": 40660992,
+            "privateWorkingSet": 16568320,
+            "privateBytes": 36573184,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 15,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 4,
+          "wakeMs": 102.31,
+          "opened": {
+            "timeMs": 375.0,
+            "workingSet": 63217664,
+            "privateWorkingSet": 33800192,
+            "privateBytes": 58675200,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 375.0,
+            "workingSet": 41988096,
+            "privateWorkingSet": 17891328,
+            "privateBytes": 38977536,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 20,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 5,
+          "wakeMs": 99.9,
+          "opened": {
+            "timeMs": 437.5,
+            "workingSet": 65118208,
+            "privateWorkingSet": 35700736,
+            "privateBytes": 58757120,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 453.125,
+            "workingSet": 44003328,
+            "privateWorkingSet": 19906560,
+            "privateBytes": 39456768,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 25,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 6,
+          "wakeMs": 105.35,
+          "opened": {
+            "timeMs": 562.5,
+            "workingSet": 67973120,
+            "privateWorkingSet": 38555648,
+            "privateBytes": 59437056,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 562.5,
+            "workingSet": 46874624,
+            "privateWorkingSet": 22773760,
+            "privateBytes": 39268352,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 30,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 7,
+          "wakeMs": 105.39,
+          "opened": {
+            "timeMs": 625.0,
+            "workingSet": 67661824,
+            "privateWorkingSet": 38227968,
+            "privateBytes": 59011072,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 656.25,
+            "workingSet": 46694400,
+            "privateWorkingSet": 22577152,
+            "privateBytes": 38973440,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 35,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 8,
+          "wakeMs": 114.15,
+          "opened": {
+            "timeMs": 750.0,
+            "workingSet": 69242880,
+            "privateWorkingSet": 39796736,
+            "privateBytes": 58236928,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 750.0,
+            "workingSet": 48480256,
+            "privateWorkingSet": 24350720,
+            "privateBytes": 38785024,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 40,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 9,
+          "wakeMs": 104.19,
+          "opened": {
+            "timeMs": 796.875,
+            "workingSet": 70971392,
+            "privateWorkingSet": 41508864,
+            "privateBytes": 58515456,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 812.5,
+            "workingSet": 50114560,
+            "privateWorkingSet": 25972736,
+            "privateBytes": 38821888,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 45,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 10,
+          "wakeMs": 98.01,
+          "opened": {
+            "timeMs": 906.25,
+            "workingSet": 70193152,
+            "privateWorkingSet": 40722432,
+            "privateBytes": 59297792,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 906.25,
+            "workingSet": 48873472,
+            "privateWorkingSet": 24723456,
+            "privateBytes": 39337984,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 50,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 11,
+          "wakeMs": 112.52,
+          "opened": {
+            "timeMs": 953.125,
+            "workingSet": 68476928,
+            "privateWorkingSet": 39002112,
+            "privateBytes": 59408384,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 953.125,
+            "workingSet": 47599616,
+            "privateWorkingSet": 23441408,
+            "privateBytes": 38993920,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 55,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 12,
+          "wakeMs": 104.45,
+          "opened": {
+            "timeMs": 1031.25,
+            "workingSet": 68116480,
+            "privateWorkingSet": 38633472,
+            "privateBytes": 59002880,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 1031.25,
+            "workingSet": 47484928,
+            "privateWorkingSet": 23322624,
+            "privateBytes": 38993920,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 60,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 13,
+          "wakeMs": 114.53,
+          "opened": {
+            "timeMs": 1109.375,
+            "workingSet": 68759552,
+            "privateWorkingSet": 39260160,
+            "privateBytes": 59346944,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 1109.375,
+            "workingSet": 47448064,
+            "privateWorkingSet": 23269376,
+            "privateBytes": 38866944,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 65,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 14,
+          "wakeMs": 104.24,
+          "opened": {
+            "timeMs": 1203.125,
+            "workingSet": 68071424,
+            "privateWorkingSet": 38572032,
+            "privateBytes": 59219968,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 1203.125,
+            "workingSet": 47112192,
+            "privateWorkingSet": 22929408,
+            "privateBytes": 38875136,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 70,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 15,
+          "wakeMs": 112.65,
+          "opened": {
+            "timeMs": 1265.625,
+            "workingSet": 68644864,
+            "privateWorkingSet": 39141376,
+            "privateBytes": 59142144,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 1281.25,
+            "workingSet": 47546368,
+            "privateWorkingSet": 23363584,
+            "privateBytes": 38895616,
+            "handles": 287,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 75,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 16,
+          "wakeMs": 99.86,
+          "opened": {
+            "timeMs": 1375.0,
+            "workingSet": 68939776,
+            "privateWorkingSet": 39432192,
+            "privateBytes": 59330560,
+            "handles": 1111,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 1390.625,
+            "workingSet": 48005120,
+            "privateWorkingSet": 23814144,
+            "privateBytes": 39030784,
+            "handles": 285,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 80,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 17,
+          "wakeMs": 100.58,
+          "opened": {
+            "timeMs": 1421.875,
+            "workingSet": 69406720,
+            "privateWorkingSet": 39895040,
+            "privateBytes": 61509632,
+            "handles": 1109,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 1437.5,
+            "workingSet": 48730112,
+            "privateWorkingSet": 24539136,
+            "privateBytes": 41693184,
+            "handles": 285,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 85,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 18,
+          "wakeMs": 99.01,
+          "opened": {
+            "timeMs": 1500.0,
+            "workingSet": 71745536,
+            "privateWorkingSet": 42229760,
+            "privateBytes": 61517824,
+            "handles": 1109,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 1515.625,
+            "workingSet": 50679808,
+            "privateWorkingSet": 26484736,
+            "privateBytes": 41385984,
+            "handles": 285,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 90,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 19,
+          "wakeMs": 104.08,
+          "opened": {
+            "timeMs": 1578.125,
+            "workingSet": 72519680,
+            "privateWorkingSet": 42995712,
+            "privateBytes": 61050880,
+            "handles": 1109,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 1593.75,
+            "workingSet": 51736576,
+            "privateWorkingSet": 27533312,
+            "privateBytes": 41582592,
+            "handles": 285,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 95,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 20,
+          "wakeMs": 105.24,
+          "opened": {
+            "timeMs": 1687.5,
+            "workingSet": 74088448,
+            "privateWorkingSet": 44552192,
+            "privateBytes": 61714432,
+            "handles": 1109,
+            "threads": 27
+          },
+          "closed": {
+            "timeMs": 1703.125,
+            "workingSet": 52666368,
+            "privateWorkingSet": 28450816,
+            "privateBytes": 40939520,
+            "handles": 285,
+            "threads": 11
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": 100,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        }
+      ],
+      "settled": {
+        "timeMs": 1703.125,
+        "workingSet": 29921280,
+        "privateWorkingSet": 5705728,
+        "privateBytes": 7368704,
+        "handles": 285,
+        "threads": 11
+      },
+      "final": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": 100,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      }
+    },
+    {
+      "build": "Csharp",
+      "scenario": "cycles",
+      "startupMs": 311.34,
+      "ready": {
+        "stage": "ready",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      },
+      "before": {
+        "timeMs": 312.5,
+        "workingSet": 75632640,
+        "privateWorkingSet": 12578816,
+        "privateBytes": 17993728,
+        "handles": 406,
+        "threads": 17
+      },
+      "cycles": [
+        {
+          "cycle": 1,
+          "wakeMs": 616.8,
+          "opened": {
+            "timeMs": 1156.25,
+            "workingSet": 150028288,
+            "privateWorkingSet": 49328128,
+            "privateBytes": 57630720,
+            "handles": 729,
+            "threads": 30
+          },
+          "closed": {
+            "timeMs": 1265.625,
+            "workingSet": 154759168,
+            "privateWorkingSet": 49668096,
+            "privateBytes": 57823232,
+            "handles": 808,
+            "threads": 30
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "wakeMs": 322.36,
+          "opened": {
+            "timeMs": 1843.75,
+            "workingSet": 161632256,
+            "privateWorkingSet": 53428224,
+            "privateBytes": 61382656,
+            "handles": 859,
+            "threads": 32
+          },
+          "closed": {
+            "timeMs": 2359.375,
+            "workingSet": 164012032,
+            "privateWorkingSet": 53616640,
+            "privateBytes": 61591552,
+            "handles": 839,
+            "threads": 31
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "wakeMs": 323.42,
+          "opened": {
+            "timeMs": 3000.0,
+            "workingSet": 168554496,
+            "privateWorkingSet": 56885248,
+            "privateBytes": 64909312,
+            "handles": 859,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 3718.75,
+            "workingSet": 169943040,
+            "privateWorkingSet": 56967168,
+            "privateBytes": 64970752,
+            "handles": 840,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 4,
+          "wakeMs": 332.68,
+          "opened": {
+            "timeMs": 3937.5,
+            "workingSet": 173965312,
+            "privateWorkingSet": 60276736,
+            "privateBytes": 68337664,
+            "handles": 859,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 3953.125,
+            "workingSet": 173965312,
+            "privateWorkingSet": 60272640,
+            "privateBytes": 68308992,
+            "handles": 840,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 5,
+          "wakeMs": 273.49,
+          "opened": {
+            "timeMs": 4328.125,
+            "workingSet": 171921408,
+            "privateWorkingSet": 57430016,
+            "privateBytes": 65744896,
+            "handles": 859,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 4328.125,
+            "workingSet": 171929600,
+            "privateWorkingSet": 57421824,
+            "privateBytes": 65716224,
+            "handles": 840,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 6,
+          "wakeMs": 280.32,
+          "opened": {
+            "timeMs": 4562.5,
+            "workingSet": 174784512,
+            "privateWorkingSet": 59891712,
+            "privateBytes": 68108288,
+            "handles": 859,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 4562.5,
+            "workingSet": 174780416,
+            "privateWorkingSet": 59883520,
+            "privateBytes": 68145152,
+            "handles": 840,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 7,
+          "wakeMs": 281.57,
+          "opened": {
+            "timeMs": 4781.25,
+            "workingSet": 173207552,
+            "privateWorkingSet": 57839616,
+            "privateBytes": 66260992,
+            "handles": 860,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 4781.25,
+            "workingSet": 173232128,
+            "privateWorkingSet": 57847808,
+            "privateBytes": 66232320,
+            "handles": 841,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 8,
+          "wakeMs": 281.8,
+          "opened": {
+            "timeMs": 4875.0,
+            "workingSet": 175906816,
+            "privateWorkingSet": 60456960,
+            "privateBytes": 68624384,
+            "handles": 860,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 4890.625,
+            "workingSet": 175915008,
+            "privateWorkingSet": 60452864,
+            "privateBytes": 68595712,
+            "handles": 841,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 9,
+          "wakeMs": 310.58,
+          "opened": {
+            "timeMs": 5234.375,
+            "workingSet": 181350400,
+            "privateWorkingSet": 65179648,
+            "privateBytes": 74080256,
+            "handles": 862,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 5234.375,
+            "workingSet": 181354496,
+            "privateWorkingSet": 65171456,
+            "privateBytes": 74051584,
+            "handles": 843,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 10,
+          "wakeMs": 306.19,
+          "opened": {
+            "timeMs": 5375.0,
+            "workingSet": 184295424,
+            "privateWorkingSet": 68022272,
+            "privateBytes": 76255232,
+            "handles": 862,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 5375.0,
+            "workingSet": 184299520,
+            "privateWorkingSet": 68026368,
+            "privateBytes": 76292096,
+            "handles": 843,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 11,
+          "wakeMs": 321.22,
+          "opened": {
+            "timeMs": 5671.875,
+            "workingSet": 187367424,
+            "privateWorkingSet": 70443008,
+            "privateBytes": 78565376,
+            "handles": 862,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 5671.875,
+            "workingSet": 187383808,
+            "privateWorkingSet": 70443008,
+            "privateBytes": 78536704,
+            "handles": 843,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 12,
+          "wakeMs": 308.37,
+          "opened": {
+            "timeMs": 5796.875,
+            "workingSet": 190427136,
+            "privateWorkingSet": 73220096,
+            "privateBytes": 81530880,
+            "handles": 862,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 5812.5,
+            "workingSet": 190431232,
+            "privateWorkingSet": 73224192,
+            "privateBytes": 81567744,
+            "handles": 843,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 13,
+          "wakeMs": 313.88,
+          "opened": {
+            "timeMs": 5968.75,
+            "workingSet": 191729664,
+            "privateWorkingSet": 74485760,
+            "privateBytes": 83132416,
+            "handles": 862,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 5984.375,
+            "workingSet": 191725568,
+            "privateWorkingSet": 74485760,
+            "privateBytes": 83103744,
+            "handles": 843,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 14,
+          "wakeMs": 327.17,
+          "opened": {
+            "timeMs": 6046.875,
+            "workingSet": 194187264,
+            "privateWorkingSet": 76832768,
+            "privateBytes": 85430272,
+            "handles": 862,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 6062.5,
+            "workingSet": 194199552,
+            "privateWorkingSet": 76849152,
+            "privateBytes": 85471232,
+            "handles": 843,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 15,
+          "wakeMs": 367.78,
+          "opened": {
+            "timeMs": 6171.875,
+            "workingSet": 196759552,
+            "privateWorkingSet": 79192064,
+            "privateBytes": 87793664,
+            "handles": 870,
+            "threads": 34
+          },
+          "closed": {
+            "timeMs": 6203.125,
+            "workingSet": 196898816,
+            "privateWorkingSet": 79187968,
+            "privateBytes": 87760896,
+            "handles": 851,
+            "threads": 33
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 16,
+          "wakeMs": 335.07,
+          "opened": {
+            "timeMs": 6593.75,
+            "workingSet": 200802304,
+            "privateWorkingSet": 81907712,
+            "privateBytes": 90320896,
+            "handles": 871,
+            "threads": 34
+          },
+          "closed": {
+            "timeMs": 6593.75,
+            "workingSet": 200744960,
+            "privateWorkingSet": 81891328,
+            "privateBytes": 90243072,
+            "handles": 850,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 17,
+          "wakeMs": 281.9,
+          "opened": {
+            "timeMs": 6843.75,
+            "workingSet": 203485184,
+            "privateWorkingSet": 84238336,
+            "privateBytes": 92516352,
+            "handles": 869,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 6875.0,
+            "workingSet": 203497472,
+            "privateWorkingSet": 84238336,
+            "privateBytes": 92483584,
+            "handles": 850,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 18,
+          "wakeMs": 288.2,
+          "opened": {
+            "timeMs": 7015.625,
+            "workingSet": 206196736,
+            "privateWorkingSet": 86859776,
+            "privateBytes": 94949376,
+            "handles": 869,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 7015.625,
+            "workingSet": 206184448,
+            "privateWorkingSet": 86851584,
+            "privateBytes": 94916608,
+            "handles": 850,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 19,
+          "wakeMs": 290.13,
+          "opened": {
+            "timeMs": 7078.125,
+            "workingSet": 208539648,
+            "privateWorkingSet": 89227264,
+            "privateBytes": 97251328,
+            "handles": 869,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 7078.125,
+            "workingSet": 208535552,
+            "privateWorkingSet": 89227264,
+            "privateBytes": 97218560,
+            "handles": 850,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        },
+        {
+          "cycle": 20,
+          "wakeMs": 348.58,
+          "opened": {
+            "timeMs": 7171.875,
+            "workingSet": 211030016,
+            "privateWorkingSet": 91664384,
+            "privateBytes": 99684352,
+            "handles": 869,
+            "threads": 33
+          },
+          "closed": {
+            "timeMs": 7171.875,
+            "workingSet": 211025920,
+            "privateWorkingSet": 91660288,
+            "privateBytes": 99717120,
+            "handles": 850,
+            "threads": 32
+          },
+          "state": {
+            "stage": "closed",
+            "transactions": 1,
+            "dual": 1,
+            "writes": 0,
+            "paints": -1,
+            "connected": 1,
+            "playing": 0,
+            "zone": "led-h1",
+            "color": "AD91FF",
+            "effect": "Solid",
+            "warning": 0
+          }
+        }
+      ],
+      "settled": {
+        "timeMs": 7171.875,
+        "workingSet": 210980864,
+        "privateWorkingSet": 91602944,
+        "privateBytes": 99647488,
+        "handles": 847,
+        "threads": 31
+      },
+      "final": {
+        "stage": "status",
+        "transactions": 1,
+        "dual": 1,
+        "writes": 0,
+        "paints": -1,
+        "connected": 1,
+        "playing": 0,
+        "zone": "led-h1",
+        "color": "AD91FF",
+        "effect": "Solid",
+        "warning": 0
+      }
+    }
+  ],
+  "finishedUtc": "2026-12-29T17:39:19.7545033Z"
+}

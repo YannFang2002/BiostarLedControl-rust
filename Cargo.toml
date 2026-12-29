@@ -17,16 +17,30 @@ rust-version = "1.88"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.11.3"
+roxmltree = "0.21.3"
+memmap2 = "0.9.12"
 egui = "0.31.1"
-egui-wgpu = { version = "0.31.1", features = ["winit"] }
+egui-directx11 = "0.8.0"
+directx = { package = "windows", version = "0.61.3", features = ["Win32_Graphics_Dxgi_Common", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11"] }
 egui-winit = { version = "0.31.1", default-features = false, features = ["accesskit", "clipboard"] }
 image = { version = "0.25.10", default-features = false, features = ["ico"] }
-pollster = "0.4.0"
-tray-icon = { version = "0.21.3", default-features = false }
 winit = "0.30.13"
+windows = { version = "0.58.0", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_TaskScheduler",
+    "Win32_System_Variant",
+] }
 windows-sys = { version = "0.101.0", features = [
     "Win32_Foundation",
     "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_Storage_FileSystem",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
     "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_LibraryLoader",
     "Win32_System_Registry",

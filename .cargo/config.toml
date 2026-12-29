@@ -1,0 +1,3 @@
+[target.x86_64-pc-windows-msvc]
+# Both portable executables must run on a clean Windows 11 installation.
+rustflags = ["-C", "target-feature=+crt-static"]

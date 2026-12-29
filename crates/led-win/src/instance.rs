@@ -10,6 +10,18 @@ use windows_sys::Win32::System::WindowsProgramming::GetUserNameW;
 
 const INFINITE: u32 = 0xFFFF_FFFF;
 const PROTOTYPE_PREFIX: &str = r"Local\BiostarLedControl.Rust.Prototype";
+const DESKTOP_MUTEX: &str = r"Global\BiostarLedControl.Desktop.ActiveController";
+
+pub fn acquire_desktop(signal_existing: bool) -> Result<Acquire, String> {
+    let sid = crate::current_user_sid()?;
+    acquire_named(
+        &Names {
+            wake: format!(r"Local\BiostarLedControl.Desktop.Show.{sid}"),
+            mutex: DESKTOP_MUTEX.to_owned(),
+        },
+        signal_existing,
+    )
+}
 
 pub enum Acquire {
     Primary(SingleInstance),
@@ -98,34 +110,39 @@ fn acquire_named(names: &Names, signal_existing: bool) -> Result<Acquire, String
         return Err(last_error("无法创建单实例唤醒事件"));
     }
 
+    let wake_existed = unsafe { GetLastError() } == ERROR_ALREADY_EXISTS;
     let mutex_name = wide(&names.mutex);
     let mutex = unsafe { CreateMutexW(std::ptr::null(), 0, mutex_name.as_ptr()) };
     if mutex.is_null() {
+        let error = last_error("无法创建单实例互斥对象");
         unsafe {
             CloseHandle(wake);
         }
-        return Err(last_error("无法创建单实例互斥对象"));
+        return Err(error);
     }
     if unsafe { GetLastError() } == ERROR_ALREADY_EXISTS {
-        if signal_existing {
-            unsafe {
-                SetEvent(wake);
-            }
-        }
+        let result = if signal_existing && !wake_existed {
+            Err("另一登录会话或旧版灯控正在运行，请先从原托盘退出。".to_owned())
+        } else if signal_existing && unsafe { SetEvent(wake) } == 0 {
+            Err(last_error("无法唤醒已有的灯控窗口"))
+        } else {
+            Ok(Acquire::AlreadyRunning)
+        };
         unsafe {
             CloseHandle(mutex);
             CloseHandle(wake);
         }
-        return Ok(Acquire::AlreadyRunning);
+        return result;
     }
 
     let stop = unsafe { CreateEventW(std::ptr::null(), 1, 0, std::ptr::null()) };
     if stop.is_null() {
+        let error = last_error("无法创建单实例停止事件");
         unsafe {
             CloseHandle(mutex);
             CloseHandle(wake);
         }
-        return Err(last_error("无法创建单实例停止事件"));
+        return Err(error);
     }
     Ok(Acquire::Primary(SingleInstance {
         mutex,
@@ -187,6 +204,20 @@ mod tests {
             wake: format!("{base}.Show"),
             mutex: format!("{base}.Active"),
         }
+    }
+
+    #[test]
+    fn foreign_session_is_never_a_second_controller() {
+        let mut names = names("foreign");
+        let Acquire::Primary(_owner) = acquire_named(&names, false).unwrap() else {
+            panic!()
+        };
+        names.wake.push_str(".another-user");
+        assert!(acquire_named(&names, true).is_err());
+        assert!(matches!(
+            acquire_named(&names, false),
+            Ok(Acquire::AlreadyRunning)
+        ));
     }
 
     #[test]

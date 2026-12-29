@@ -4,8 +4,8 @@ use std::path::{Path, PathBuf};
 
 use sha2::{Digest, Sha256};
 use windows_sys::Win32::Foundation::{
-    CloseHandle, ERROR_ACCESS_DENIED, ERROR_FILE_NOT_FOUND, ERROR_SERVICE_DOES_NOT_EXIST,
-    GetLastError, INVALID_HANDLE_VALUE, WIN32_ERROR,
+    CloseHandle, ERROR_ACCESS_DENIED, ERROR_FILE_NOT_FOUND, ERROR_NO_MORE_FILES,
+    ERROR_SERVICE_DOES_NOT_EXIST, GetLastError, INVALID_HANDLE_VALUE, WIN32_ERROR,
 };
 use windows_sys::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS,
@@ -37,7 +37,7 @@ pub struct BoardDiagnostics {
     pub manufacturer: String,
     pub model: String,
     pub bios_version: String,
-    pub vivid_running: bool,
+    pub vivid_running: Result<bool, String>,
 }
 
 impl BoardDiagnostics {
@@ -77,17 +77,21 @@ impl BoardDiagnostics {
     }
 }
 
-pub fn is_vivid_running() -> bool {
+pub fn is_vivid_running() -> Result<bool, String> {
+    fn enumeration_error(code: u32) -> String {
+        format!("无法确认 Vivid LED DJ 运行状态（Windows 错误 {code}）。")
+    }
     let snapshot = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };
     if snapshot == INVALID_HANDLE_VALUE || snapshot.is_null() {
-        return false;
+        return Err(enumeration_error(unsafe { GetLastError() }));
     }
     let mut entry = PROCESSENTRY32W {
         dwSize: std::mem::size_of::<PROCESSENTRY32W>() as u32,
         ..Default::default()
     };
-    let mut found = false;
     let mut current = unsafe { Process32FirstW(snapshot, &mut entry) } != 0;
+    let mut found = false;
+    let had_entries = current;
     while current {
         let name = utf16_until_nul(&entry.szExeFile);
         if VIVID_PROCESS_NAMES
@@ -99,10 +103,14 @@ pub fn is_vivid_running() -> bool {
         }
         current = unsafe { Process32NextW(snapshot, &mut entry) } != 0;
     }
+    let code = unsafe { GetLastError() };
     unsafe {
         CloseHandle(snapshot);
     }
-    found
+    if !found && (!had_entries || code != ERROR_NO_MORE_FILES) {
+        return Err(enumeration_error(code));
+    }
+    Ok(found)
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -423,7 +431,7 @@ mod tests {
             manufacturer: "biostar group".to_owned(),
             model: "b650mp-e pro".to_owned(),
             bios_version: "5.41".to_owned(),
-            vivid_running: false,
+            vivid_running: Ok(false),
         };
         assert!(board.matches_target());
         assert_eq!(board.zones(), LedZone::ALL);

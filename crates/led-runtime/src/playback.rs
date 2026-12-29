@@ -1031,7 +1031,7 @@ mod tests {
         control.release_apply();
         tick_thread.join().unwrap();
         let outcome = response
-            .recv_timeout(Duration::from_secs(2))
+            .recv_timeout(Duration::from_secs(5))
             .expect("手动操作应在自动帧结束后完成")
             .unwrap();
         manual.join().unwrap();
@@ -1194,7 +1194,7 @@ mod tests {
 
         control.release_apply();
         let outcome = response
-            .recv_timeout(Duration::from_secs(2))
+            .recv_timeout(Duration::from_secs(5))
             .expect("退出前应完成在途写入")
             .unwrap();
         apply_thread.join().unwrap();

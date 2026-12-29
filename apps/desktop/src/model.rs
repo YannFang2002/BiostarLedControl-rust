@@ -1,5 +1,6 @@
+use crate::settings::Settings;
 use led_core::{LightingEffect, LightingScene, RgbColor, get_option, sample};
-use led_runtime::{RuntimeSnapshot, SavedLighting};
+use led_runtime::{PlaybackRequest, RuntimeSnapshot, SavedLighting};
 
 pub const PREVIEW_INTERVAL_MS: u64 = 33;
 pub const PRESETS: [(&str, RgbColor); 6] = [
@@ -87,6 +88,14 @@ impl Draft {
         self.hex_text = format!("#{}", self.color.to_hex());
         self.color_valid = true;
     }
+
+    pub fn nudge(&mut self, x: i32, y: i32) {
+        self.set_hsv(Hsv {
+            hue: self.hsv.hue,
+            saturation: self.hsv.saturation + f64::from(x) * 0.025,
+            brightness: self.hsv.brightness + f64::from(y) * 0.025,
+        });
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -95,19 +104,15 @@ pub enum Page {
     Settings,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum PendingAction {
-    Apply,
-    Off,
-    Restore,
-}
-
 #[derive(Clone, Debug)]
 pub struct DesktopModel {
     selected: led_core::LedZone,
     drafts: [Draft; 2],
     pub page: Page,
     pub runtime: RuntimeSnapshot,
+    pub settings: Settings,
+    pub simulation: bool,
+    pub board: Option<(String, String)>,
     seeded: bool,
     preview_visible: bool,
     preview_elapsed_ms: u64,
@@ -116,6 +121,17 @@ pub struct DesktopModel {
 }
 
 impl DesktopModel {
+    pub fn loading(zone: led_core::LedZone, simulation: bool) -> Self {
+        let mut model = Self::new(RuntimeSnapshot {
+            selected_zone: zone,
+            busy: true,
+            message: "正在加载灯光设置…".into(),
+            ..Default::default()
+        });
+        model.simulation = simulation;
+        model
+    }
+
     pub fn new(runtime: RuntimeSnapshot) -> Self {
         let default = Draft::from_scene(LightingScene::new(
             LightingEffect::Solid,
@@ -127,6 +143,9 @@ impl DesktopModel {
             drafts: [default.clone(), default],
             runtime,
             page: Page::Lighting,
+            settings: Settings::default(),
+            simulation: false,
+            board: None,
             seeded: false,
             preview_visible: false,
             preview_elapsed_ms: 0,
@@ -138,7 +157,7 @@ impl DesktopModel {
     }
 
     fn seed_drafts(&mut self) {
-        if self.seeded {
+        if self.seeded || self.runtime.busy {
             return;
         }
         self.seeded = true;
@@ -172,36 +191,71 @@ impl DesktopModel {
     }
 
     pub fn set_runtime(&mut self, runtime: RuntimeSnapshot) {
-        let message_before = self.runtime.message.clone();
         self.runtime = runtime;
-        if self.runtime.message.is_empty() && !message_before.is_empty() {
-            self.runtime.message = message_before;
+        self.seed_drafts();
+    }
+
+    // Mark busy synchronously on the UI thread. A fast double click cannot queue a
+    // second action between posting the request and the worker publishing its snapshot.
+    pub fn begin(&mut self, request: PlaybackRequest) {
+        let (zone, message) = match request {
+            PlaybackRequest::Initialize { .. } => return,
+            PlaybackRequest::Read(zone) => (zone, "正在读取灯区状态…"),
+            PlaybackRequest::Apply(zone, setting) => (
+                zone,
+                if setting.enabled {
+                    "正在应用灯效…"
+                } else {
+                    "正在关灯…"
+                },
+            ),
+        };
+        if self.selected != zone {
+            self.select_zone(zone);
+        }
+        self.runtime.busy = true;
+        self.runtime.device_state = None;
+        self.runtime.selected_zone = zone;
+        self.runtime.message = message.into();
+    }
+
+    pub fn finish(&mut self, runtime: RuntimeSnapshot, restore: bool) {
+        if self.selected != runtime.selected_zone {
+            self.select_zone(runtime.selected_zone);
+        }
+        let initializing = !self.seeded;
+        self.set_runtime(runtime);
+        if restore
+            && self.runtime.connected
+            && let Some(saved) = self.runtime.saved(self.selected)
+        {
+            self.drafts[slot(self.selected)] = Draft::from_scene(saved.scene);
+            self.reset_preview_clock();
+        } else if initializing {
+            self.reset_preview_clock();
         }
     }
 
-    pub fn remember_applied(&mut self, action: PendingAction, runtime: RuntimeSnapshot) {
-        let zone = self.selected;
-        let saved = match action {
-            PendingAction::Apply => Some(SavedLighting {
-                enabled: true,
-                scene: self.draft().scene(),
-            }),
-            PendingAction::Off => Some(SavedLighting {
-                enabled: false,
-                scene: self
-                    .runtime
-                    .saved(zone)
-                    .map_or_else(|| self.draft().scene(), |saved| saved.scene),
-            }),
-            PendingAction::Restore => None,
-        };
-        if let Some(saved) = saved {
-            self.drafts[slot(zone)] = Draft::from_scene(saved.scene);
-        } else if let Some(saved) = runtime.saved(zone) {
-            self.drafts[slot(zone)] = Draft::from_scene(saved.scene);
+    pub fn can_read(&self) -> bool {
+        !self.runtime.busy
+    }
+
+    pub fn status(&self) -> String {
+        if self.runtime.busy {
+            return "正在同步灯区…".into();
         }
-        self.set_runtime(runtime);
-        self.reset_preview_clock();
+        if !self.runtime.connected || self.runtime.selected_zone != self.selected {
+            return "灯区状态待读取".into();
+        }
+        if let Some(scene) = self.runtime.playing_scene(self.selected) {
+            return format!("正在播放 · {}", get_option(scene.effect).name);
+        }
+        match self.runtime.device_state {
+            Some(state) if !state.enabled => "控制器 · 关灯".into(),
+            Some(state) if state.is_solid => format!("控制器 · 常亮 #{}", state.color.to_hex()),
+            Some(state) => format!("控制器 · 模式 0x{:02X}", state.mode),
+            None => "灯区状态待读取".into(),
+        }
     }
 
     pub fn apply_request(&self) -> Option<SavedLighting> {
@@ -228,7 +282,7 @@ impl DesktopModel {
     }
 
     pub fn can_write(&self) -> bool {
-        self.runtime.connected && !self.runtime.busy
+        self.runtime.connected && self.can_read() && self.runtime.selected_zone == self.selected
     }
 
     pub fn can_apply(&self) -> bool {
@@ -251,9 +305,16 @@ impl DesktopModel {
 
     fn is_applied(&self) -> bool {
         let zone = self.selected;
-        self.runtime
-            .playing_scene(zone)
-            .is_some_and(|scene| scene == self.draft().scene())
+        if !self.can_write() {
+            return false;
+        }
+        if let Some(scene) = self.runtime.playing_scene(zone) {
+            return scene == self.draft().scene();
+        }
+        self.draft().effect == LightingEffect::Solid
+            && self.runtime.device_state.is_some_and(|state| {
+                state.enabled && state.is_solid && state.color == self.draft().color
+            })
     }
 
     pub fn set_preview_visible(&mut self, visible: bool) {
@@ -268,7 +329,9 @@ impl DesktopModel {
     }
 
     pub fn needs_animation(&self) -> bool {
-        self.preview_visible && self.draft().effect != LightingEffect::Solid
+        self.preview_visible
+            && self.page == Page::Lighting
+            && self.draft().effect != LightingEffect::Solid
     }
 
     pub fn advance_preview(&mut self, elapsed_ms: u64) {
@@ -334,7 +397,7 @@ mod tests {
     use led_core::{LedZone, LightingEffect, LightingScene, RgbColor};
     use led_runtime::{RuntimeSnapshot, SavedLighting};
 
-    use super::{DesktopModel, Hsv, PRESETS, PREVIEW_INTERVAL_MS, Page, PendingAction, rgb_to_hsv};
+    use super::{DesktopModel, Hsv, PRESETS, PREVIEW_INTERVAL_MS, Page, rgb_to_hsv};
 
     fn connected() -> RuntimeSnapshot {
         RuntimeSnapshot {
@@ -469,7 +532,7 @@ mod tests {
         assert_eq!(applied.scene.color, RgbColor::new(1, 2, 3));
         let mut runtime = model.runtime.clone();
         runtime.playing[0] = Some(applied.scene);
-        model.remember_applied(PendingAction::Apply, runtime);
+        model.finish(runtime, false);
         assert_eq!(model.draft_message(), "当前灯效已应用。");
         let off = model.off_request().expect("connected");
         assert!(!off.enabled);
@@ -488,6 +551,8 @@ mod tests {
         model.advance_preview(PREVIEW_INTERVAL_MS);
         assert_eq!(model.preview_frame(), RgbColor::new(255, 0, 0));
         model.set_preview_visible(true);
+        assert!(!model.needs_animation());
+        model.page = Page::Lighting;
         assert!(model.needs_animation());
         model.advance_preview(PREVIEW_INTERVAL_MS);
         let first = model.preview_frame();
@@ -514,5 +579,49 @@ mod tests {
         assert!(!model.needs_animation());
         assert_eq!(model.preview_frame(), RgbColor::new(0, 0, 255));
         assert_eq!(model.draft().hex_text, "#0000FF");
+    }
+
+    #[test]
+    fn delayed_initialize_seeds_both_drafts_once_and_failed_reads_allow_reconnect() {
+        let mut model = DesktopModel::loading(LedZone::RgbHeader, true);
+        assert!(!model.can_read() && !model.can_write());
+        let mut snapshot = connected();
+        snapshot.saved[1] = snapshot.saved[0];
+        model.finish(snapshot.clone(), false);
+        assert_eq!(model.draft().effect, LightingEffect::Breathe);
+        model.edit(|draft| draft.set_color(RgbColor::new(1, 2, 3)));
+        model.begin(led_runtime::PlaybackRequest::Read(LedZone::Io));
+        assert!(!model.can_read() && !model.can_write());
+        assert_eq!(model.draft().color.to_hex(), "FF0000");
+        snapshot.selected_zone = LedZone::Io;
+        snapshot.connected = false;
+        model.finish(snapshot, false);
+        assert!(model.can_read() && !model.can_write());
+        model.begin(led_runtime::PlaybackRequest::Read(LedZone::RgbHeader));
+        model.finish(connected(), false);
+        assert_eq!(model.draft().color.to_hex(), "010203");
+        assert!(model.can_write());
+    }
+
+    #[test]
+    fn controller_state_is_distinct_from_draft_and_saved_setting() {
+        let mut model = DesktopModel::new(connected());
+        model.edit(|d| d.effect = LightingEffect::Solid);
+        model.runtime.device_state = Some(led_core::LedState::new(
+            true,
+            0x81,
+            model.draft().color,
+            true,
+        ));
+        assert!(model.is_applied());
+        assert!(model.status().contains("#FF0000"));
+        model.edit(|d| d.set_color(RgbColor::new(1, 2, 3)));
+        assert!(!model.is_applied());
+        assert!(model.status().contains("#FF0000"));
+        model.runtime.device_state.as_mut().unwrap().enabled = false;
+        assert!(model.status().contains("关灯"));
+        model.select_zone(LedZone::Io);
+        assert!(!model.can_write());
+        assert!(model.status().contains("待读取"));
     }
 }

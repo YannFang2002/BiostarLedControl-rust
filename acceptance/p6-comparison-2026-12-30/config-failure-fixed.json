@@ -1,0 +1,80 @@
+{
+  "ready": {
+    "stage": "ready",
+    "transactions": 1,
+    "dual": 0,
+    "writes": 3,
+    "paints": 0,
+    "connected": 1,
+    "playing": 1,
+    "zone": "led-h1",
+    "color": "FF0000",
+    "effect": "Breathe",
+    "warning": 1
+  },
+  "failureInjected": {
+    "stage": "failure",
+    "transactions": 1,
+    "dual": 0,
+    "writes": 3,
+    "paints": 0,
+    "connected": 1,
+    "playing": 1,
+    "zone": "led-h1",
+    "color": "FF0000",
+    "effect": "Breathe",
+    "warning": 1
+  },
+  "failedApply": {
+    "stage": "ready",
+    "transactions": 2,
+    "dual": 0,
+    "writes": 3,
+    "paints": 0,
+    "connected": 0,
+    "playing": 0,
+    "zone": "led-h1",
+    "color": "FF0000",
+    "effect": "Breathe",
+    "warning": 1
+  },
+  "afterFailure": {
+    "stage": "status",
+    "transactions": 2,
+    "dual": 0,
+    "writes": 3,
+    "paints": 0,
+    "connected": 0,
+    "playing": 0,
+    "zone": "led-h1",
+    "color": "FF0000",
+    "effect": "Breathe",
+    "warning": 1
+  },
+  "reconnect": {
+    "stage": "ready",
+    "transactions": 2,
+    "dual": 0,
+    "writes": 3,
+    "paints": 0,
+    "connected": 1,
+    "playing": 0,
+    "zone": "led-h1",
+    "color": "FF0000",
+    "effect": "Breathe",
+    "warning": 1
+  },
+  "afterReconnect": {
+    "stage": "status",
+    "transactions": 2,
+    "dual": 0,
+    "writes": 3,
+    "paints": 0,
+    "connected": 1,
+    "playing": 0,
+    "zone": "led-h1",
+    "color": "FF0000",
+    "effect": "Breathe",
+    "warning": 1
+  }
+}

@@ -215,10 +215,10 @@ fn probe(
     let _ = writeln!(
         output,
         "Vivid LED DJ：{}",
-        if board.vivid_running {
-            "正在运行"
-        } else {
-            "未运行"
+        match &board.vivid_running {
+            Ok(true) => "正在运行",
+            Ok(false) => "未运行",
+            Err(_) => "无法确认",
         }
     );
     let zones = board.zones();

@@ -1,12 +1,13 @@
-use std::num::NonZeroU32;
-use std::sync::Arc;
+use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
 use egui::ViewportId;
-use led_runtime::{PlaybackHandle, PlaybackRuntime};
-use led_win::SingleInstance;
-use tray_icon::menu::{Menu, MenuEvent, MenuId, MenuItem};
-use tray_icon::{MouseButton, TrayIcon, TrayIconBuilder, TrayIconEvent};
+use egui_winit::accesskit_winit;
+use led_runtime::{PlaybackEvent, PlaybackHandle, PlaybackRequest, PlaybackRuntime};
+use led_win::{
+    SingleInstance, StartupState,
+    tray::{Action, Tray},
+};
 use winit::application::ApplicationHandler;
 use winit::dpi::LogicalSize;
 use winit::event::WindowEvent;
@@ -14,15 +15,25 @@ use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoopProxy};
 use winit::window::{Window, WindowAttributes, WindowId};
 
 use crate::lifecycle::Lifecycle;
-use crate::model::{DesktopModel, PREVIEW_INTERVAL_MS, Page, PendingAction};
+use crate::model::{DesktopModel, PREVIEW_INTERVAL_MS, Page};
+use crate::renderer::Painter;
+use crate::settings::{self, Operation};
 use crate::{view, view::UiCommand};
-
-const SHOW_MENU: &str = "prototype-show";
-const EXIT_MENU: &str = "prototype-exit";
 
 pub enum AppEvent {
     Show,
     Exit,
+    Playback(PlaybackEvent),
+    Startup(Result<StartupState, String>),
+    Access(accesskit_winit::Event),
+    #[cfg(feature = "simulation-only")]
+    Check(String),
+}
+
+impl From<accesskit_winit::Event> for AppEvent {
+    fn from(event: accesskit_winit::Event) -> Self {
+        Self::Access(event)
+    }
 }
 
 pub struct NativeApp {
@@ -31,10 +42,14 @@ pub struct NativeApp {
     model: DesktopModel,
     proxy: EventLoopProxy<AppEvent>,
     lifecycle: Lifecycle,
-    tray: Option<TrayIcon>,
+    tray: Option<Tray>,
     window: Option<WindowView>,
     should_window: bool,
     instance: Option<SingleInstance>,
+    initialize: Option<PlaybackRequest>,
+    restoring: bool,
+    startup_worker: Option<JoinHandle<()>>,
+    error: Option<String>,
 }
 
 impl NativeApp {
@@ -42,7 +57,7 @@ impl NativeApp {
         runtime: PlaybackRuntime,
         model: DesktopModel,
         proxy: EventLoopProxy<AppEvent>,
-        startup_mode: bool,
+        initialize: PlaybackRequest,
         instance: SingleInstance,
     ) -> Self {
         let handle = runtime.handle();
@@ -54,32 +69,42 @@ impl NativeApp {
             lifecycle: Lifecycle::default(),
             tray: None,
             window: None,
-            should_window: !startup_mode,
+            should_window: !matches!(
+                initialize,
+                PlaybackRequest::Initialize {
+                    auto_start: true,
+                    ..
+                }
+            ),
             instance: Some(instance),
+            initialize: Some(initialize),
+            restoring: false,
+            startup_worker: None,
+            error: None,
         }
+    }
+
+    pub fn outcome(self) -> Result<(), String> {
+        self.error.map_or(Ok(()), Err)
     }
 
     fn ensure_tray(&mut self) -> Result<(), String> {
         if !self.lifecycle.ensure_tray() {
             return Ok(());
         }
-        let menu = Menu::new();
-        menu.append_items(&[
-            &MenuItem::with_id(SHOW_MENU, "打开灯控", true, None),
-            &MenuItem::with_id(EXIT_MENU, "退出", true, None),
-        ])
-        .map_err(|error| format!("无法创建托盘菜单（{error}）。"))?;
-        let (rgba, width, height) = icon_pixels(32)?;
-        let icon = tray_icon::Icon::from_rgba(rgba, width, height)
-            .map_err(|error| format!("无法创建托盘图标（{error}）。"))?;
-        let tray = TrayIconBuilder::new()
-            .with_menu(Box::new(menu))
-            .with_tooltip("Biostar 灯控（原型）")
-            .with_icon(icon)
-            .with_menu_on_left_click(false)
-            .build()
-            .map_err(|error| format!("无法创建托盘图标（{error}）。"))?;
-        self.tray = Some(tray);
+        let proxy = self.proxy.clone();
+        self.tray = Some(Tray::new(title(self.model.simulation), move |action| {
+            let _ = proxy.send_event(match action {
+                Action::Show => AppEvent::Show,
+                Action::Exit => AppEvent::Exit,
+            });
+        })?);
+        // Never restore hardware before there is a usable way to stop playback.
+        if let Some(request) = self.initialize.take() {
+            #[cfg(feature = "simulation-only")]
+            crate::qa::start(self.proxy.clone());
+            self.handle.post(request)?;
+        }
         Ok(())
     }
 
@@ -87,21 +112,25 @@ impl NativeApp {
         if !self.should_window || self.window.is_some() || !self.lifecycle.open_window() {
             return;
         }
-        match WindowView::create(event_loop) {
+        match WindowView::create(event_loop, self.proxy.clone(), self.model.simulation) {
             Ok(view) => {
                 view.window.request_redraw();
                 self.window = Some(view);
             }
             Err(error) => {
                 self.lifecycle.close_window();
-                eprintln!("无法创建桌面窗口：{error}");
                 self.should_window = false;
+                if let Some(tray) = &self.tray {
+                    tray.warning(&format!("无法打开灯控窗口。{error}"));
+                }
             }
         }
     }
 
     fn close_window(&mut self) {
+        self.model.settings.confirm_move = false;
         self.model.set_preview_visible(false);
+        self.should_window = false;
         self.window = None;
         self.lifecycle.close_window();
     }
@@ -111,10 +140,9 @@ impl NativeApp {
             return;
         }
         self.should_window = true;
-        if let Some(view) = &self.window {
-            if view.window.is_minimized().unwrap_or(false) {
-                view.window.set_minimized(false);
-            }
+        if let Some(view) = &mut self.window {
+            view.occluded = false;
+            view.window.set_minimized(false);
             view.window.set_visible(true);
             view.window.focus_window();
             view.window.request_redraw();
@@ -123,83 +151,187 @@ impl NativeApp {
         }
     }
 
-    fn request_exit(&mut self, event_loop: &ActiveEventLoop) {
+    fn shutdown(&mut self) {
         if !self.lifecycle.begin_exit() {
             return;
         }
-        self.should_window = false;
         self.close_window();
         if let Some(runtime) = self.runtime.take() {
-            let _ = runtime.stop();
+            runtime.stop();
+        }
+        if let Some(worker) = self.startup_worker.take() {
+            let _ = worker.join();
         }
         self.tray = None;
         self.instance = None;
-        event_loop.exit();
+    }
+
+    fn settings_request(&mut self, operation: Operation) {
+        if self.model.simulation || !self.model.settings.begin(operation) {
+            return;
+        }
+        let proxy = self.proxy.clone();
+        match thread::Builder::new()
+            .name("biostar-led-login".into())
+            .spawn(move || {
+                let _ = proxy.send_event(AppEvent::Startup(settings::execute(operation)));
+            }) {
+            Ok(join) => self.startup_worker = Some(join),
+            Err(error) => self
+                .model
+                .settings
+                .finish(Err(format!("无法访问任务计划程序（{error}）。"))),
+        }
     }
 
     fn execute(&mut self, command: UiCommand) {
         let zone = self.model.selected_zone();
-        let result = match command {
-            UiCommand::SelectZone(zone) => {
-                self.model.select_zone(zone);
-                let _ = self.handle.read(zone);
-                Ok(self.handle.snapshot())
+        let apply = |lighting| PlaybackRequest::Apply(zone, lighting);
+        let request = match command {
+            UiCommand::Settings => {
+                self.model.page = Page::Settings;
+                self.settings_request(Operation::Read);
+                None
             }
-            UiCommand::Read => self.handle.read(zone),
-            UiCommand::Apply => {
-                if let Some(lighting) = self.model.apply_request() {
-                    self.handle.apply(zone, lighting).map(|outcome| {
-                        self.model
-                            .remember_applied(PendingAction::Apply, outcome.snapshot);
-                        self.handle.snapshot()
-                    })
-                } else {
-                    Ok(self.handle.snapshot())
-                }
-            }
-            UiCommand::Off => {
-                if let Some(lighting) = self.model.off_request() {
-                    self.handle.apply(zone, lighting).map(|outcome| {
-                        self.model
-                            .remember_applied(PendingAction::Off, outcome.snapshot);
-                        self.handle.snapshot()
-                    })
-                } else {
-                    Ok(self.handle.snapshot())
-                }
-            }
-            UiCommand::Restore => {
-                if let Some(lighting) = self.model.restore_request() {
-                    self.handle.apply(zone, lighting).map(|outcome| {
-                        self.model
-                            .remember_applied(PendingAction::Restore, outcome.snapshot);
-                        self.handle.snapshot()
-                    })
-                } else {
-                    Ok(self.handle.snapshot())
-                }
+            UiCommand::Startup(op) => {
+                self.settings_request(op);
+                None
             }
             UiCommand::Back => {
                 self.model.page = Page::Lighting;
-                Ok(self.handle.snapshot())
+                self.model.settings.confirm_move = false;
+                None
             }
             UiCommand::Exit => {
-                self.proxy.send_event(AppEvent::Exit).ok();
+                let _ = self.proxy.send_event(AppEvent::Exit);
                 return;
             }
+            _ if !self.model.can_read() => None,
+            UiCommand::SelectZone(target) => {
+                self.model.page = Page::Lighting;
+                self.model.settings.confirm_move = false;
+                (zone != target || !self.model.runtime.connected)
+                    .then_some(PlaybackRequest::Read(target))
+            }
+            UiCommand::Read => Some(PlaybackRequest::Read(zone)),
+            UiCommand::Apply => self.model.apply_request().map(apply),
+            UiCommand::Off => self.model.off_request().map(apply),
+            UiCommand::Restore => self.model.restore_request().map(apply),
         };
-        match result {
-            Ok(snapshot) => self.model.set_runtime(snapshot),
-            Err(error) => {
-                let mut snapshot = self.handle.snapshot();
-                snapshot.message = error;
-                self.model.set_runtime(snapshot);
+        if let Some(request) = request {
+            self.model.begin(request);
+            self.restoring = command == UiCommand::Restore;
+            if let Err(error) = self.handle.post(request) {
+                self.restoring = false;
+                self.model.runtime.message = error;
+                self.model.runtime.connected = false;
+                self.model.runtime.busy = false;
+                self.model.runtime.playing = [None, None];
             }
         }
+        self.redraw();
+    }
+
+    fn redraw(&self) {
         if let Some(view) = &self.window {
-            view.egui_context.request_repaint();
             view.window.request_redraw();
         }
+    }
+
+    #[cfg(feature = "simulation-only")]
+    fn check(&mut self, command: &str) {
+        use led_core::LedZone;
+        let label = match command {
+            "minimum" | "100" | "125" | "150" | "200" => {
+                if let Some(view) = &self.window {
+                    let native = view.window.scale_factor();
+                    let factor = command
+                        .parse::<f64>()
+                        .map_or(native, |percent| percent / 100.0);
+                    view.egui_context.set_zoom_factor((factor / native) as f32);
+                    let (w, h) = if command == "minimum" {
+                        (900.0, 606.0)
+                    } else {
+                        (1090.0, 812.0)
+                    };
+                    let _ = view.window.request_inner_size(LogicalSize::new(
+                        w * factor / native,
+                        h * factor / native,
+                    ));
+                    view.window.request_redraw();
+                }
+                "resized"
+            }
+            "hide" => {
+                self.close_window();
+                "closed"
+            }
+            "status" => "status",
+            "capture" => {
+                if let Some(view) = &mut self.window {
+                    view.painter.capture = true;
+                    view.window.request_redraw();
+                    return;
+                }
+                "no-window"
+            }
+            "settings" => {
+                self.execute(UiCommand::Settings);
+                "settings"
+            }
+            "failure" => {
+                crate::qa::fail_next();
+                "failure"
+            }
+            "read" | "off" | "apply" | "io" | "h1" => {
+                if !self.model.can_read()
+                    || (matches!(command, "apply" | "off") && !self.model.can_write())
+                {
+                    "blocked"
+                } else {
+                    self.execute(match command {
+                        "read" => UiCommand::Read,
+                        "off" => UiCommand::Off,
+                        "apply" => UiCommand::Apply,
+                        "io" => UiCommand::SelectZone(LedZone::Io),
+                        _ => UiCommand::SelectZone(LedZone::RgbHeader),
+                    });
+                    return;
+                }
+            }
+            _ => "invalid",
+        };
+        crate::qa::report(label, &self.model);
+    }
+
+    fn playback_event(&mut self, event: PlaybackEvent) {
+        let snapshot = self.handle.snapshot();
+        if event == PlaybackEvent::Completed {
+            self.model
+                .finish(snapshot, std::mem::take(&mut self.restoring));
+            #[cfg(feature = "simulation-only")]
+            crate::qa::report("ready", &self.model);
+        } else if !self.model.runtime.busy {
+            self.model.set_runtime(snapshot);
+        } else {
+            // A queued manual request will report the definitive status on completion.
+            return;
+        }
+        if !self.model.simulation && self.model.board.is_none() {
+            let info = led_win::BoardDiagnostics::read();
+            self.model.board = Some((info.model, info.bios_version));
+        }
+        if self.window.as_ref().is_none_or(|view| !view.visible())
+            && let Some(tray) = &self.tray
+        {
+            let state = &self.model.runtime;
+            if !state.connected {
+                tray.warning(&state.message);
+            } else if let Some(warning) = &state.profile_warning {
+                tray.warning(warning);
+            }
+        }
+        self.redraw();
     }
 
     fn update_control_flow(&mut self, event_loop: &ActiveEventLoop) {
@@ -207,9 +339,10 @@ impl NativeApp {
             event_loop.set_control_flow(ControlFlow::Wait);
             return;
         };
-        let minimized = view.window.is_minimized().unwrap_or(false);
-        self.model.set_preview_visible(!minimized);
+        let visible = view.visible();
+        self.model.set_preview_visible(visible);
         let now = Instant::now();
+        let mut next = None;
         if self.model.needs_animation() {
             let elapsed = now.saturating_duration_since(view.preview_tick);
             if elapsed >= Duration::from_millis(PREVIEW_INTERVAL_MS) {
@@ -218,220 +351,230 @@ impl NativeApp {
                 view.preview_tick = now;
                 view.window.request_redraw();
             }
-            event_loop.set_control_flow(ControlFlow::WaitUntil(
-                view.preview_tick + Duration::from_millis(PREVIEW_INTERVAL_MS),
-            ));
+            next = Some(view.preview_tick + Duration::from_millis(PREVIEW_INTERVAL_MS));
         } else {
             view.preview_tick = now;
-            event_loop.set_control_flow(ControlFlow::Wait);
         }
-        if view.egui_context.has_requested_repaint() {
-            view.window.request_redraw();
+        if visible && let Some(at) = view.repaint_at {
+            if at <= now {
+                view.repaint_at = None;
+                view.window.request_redraw();
+            } else {
+                next = Some(next.map_or(at, |timer| timer.min(at)));
+            }
         }
+        event_loop.set_control_flow(next.map_or(ControlFlow::Wait, ControlFlow::WaitUntil));
+    }
+}
+
+fn title(simulation: bool) -> &'static str {
+    if simulation {
+        "Biostar 灯控 · 模拟设备"
+    } else {
+        "Biostar 灯控"
     }
 }
 
 impl ApplicationHandler<AppEvent> for NativeApp {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         if let Err(error) = self.ensure_tray() {
-            eprintln!("{error}");
-            self.request_exit(event_loop);
+            self.error = Some(error);
+            self.shutdown();
+            event_loop.exit();
             return;
         }
-        if self.should_window {
-            self.open_window(event_loop);
-        }
+        self.open_window(event_loop);
     }
 
-    fn window_event(
-        &mut self,
-        _event_loop: &ActiveEventLoop,
-        window_id: WindowId,
-        event: WindowEvent,
-    ) {
-        if self.window.as_ref().map(|view| view.window.id()) != Some(window_id) {
+    fn window_event(&mut self, _event_loop: &ActiveEventLoop, id: WindowId, event: WindowEvent) {
+        let Some(view) = self.window.as_mut().filter(|v| v.window.id() == id) else {
             return;
-        }
-        let close_requested = matches!(event, WindowEvent::CloseRequested);
-        let destroyed = matches!(event, WindowEvent::Destroyed);
-        if close_requested {
-            self.should_window = false;
+        };
+        if matches!(event, WindowEvent::CloseRequested | WindowEvent::Destroyed) {
             self.close_window();
             return;
         }
-        if destroyed {
-            self.close_window();
-            return;
+        let response = view.egui_state.on_window_event(&view.window, &event);
+        // egui-winit marks the redraw event itself as repaintable. Echoing it back to
+        // winit keeps the GPU drawing forever, including static and minimized windows.
+        if response.repaint && !matches!(event, WindowEvent::RedrawRequested) {
+            view.window.request_redraw();
         }
-        if let Some(view) = &mut self.window {
-            let _ = view.egui_state.on_window_event(&view.window, &event);
-            match &event {
-                WindowEvent::Resized(size) => {
-                    if let (Some(width), Some(height)) =
-                        (NonZeroU32::new(size.width), NonZeroU32::new(size.height))
-                    {
-                        view.painter
-                            .on_window_resized(ViewportId::ROOT, width, height);
-                    }
+        match event {
+            WindowEvent::Occluded(occluded) => {
+                view.occluded = occluded;
+                if !occluded {
+                    view.window.request_redraw();
                 }
-                WindowEvent::ScaleFactorChanged { .. } => {
-                    let size = view.window.inner_size();
-                    if let (Some(width), Some(height)) =
-                        (NonZeroU32::new(size.width), NonZeroU32::new(size.height))
-                    {
-                        view.painter
-                            .on_window_resized(ViewportId::ROOT, width, height);
-                    }
-                }
-                WindowEvent::Occluded(true) => self.model.set_preview_visible(false),
-                WindowEvent::Occluded(false) => {
-                    self.model
-                        .set_preview_visible(!view.window.is_minimized().unwrap_or(false));
-                }
-                WindowEvent::RedrawRequested => {
-                    if let Err(error) = view.render(&mut self.model) {
-                        eprintln!("绘制窗口失败：{error}");
-                    }
-                }
-                _ => {}
             }
-        }
-        let commands: Vec<_> = self
-            .window
-            .as_ref()
-            .map(|view| view.commands.clone())
-            .unwrap_or_default();
-        if let Some(view) = &mut self.window {
-            view.commands.clear();
-        }
-        for command in commands {
-            self.execute(command);
+            WindowEvent::ScaleFactorChanged { .. } | WindowEvent::Resized(_) => {
+                view.window.request_redraw()
+            }
+            WindowEvent::RedrawRequested if view.visible() => match view.render(&mut self.model) {
+                Ok(commands) => {
+                    for command in commands {
+                        self.execute(command);
+                    }
+                }
+                Err(error) => {
+                    self.close_window();
+                    if let Some(tray) = &self.tray {
+                        tray.warning(&format!("绘制失败，请重新打开窗口。{error}"));
+                    }
+                }
+            },
+            _ => {}
         }
     }
 
     fn user_event(&mut self, event_loop: &ActiveEventLoop, event: AppEvent) {
+        if self.lifecycle.is_exiting() {
+            return;
+        }
         match event {
             AppEvent::Show => self.show_window(event_loop),
-            AppEvent::Exit => self.request_exit(event_loop),
+            #[cfg(feature = "simulation-only")]
+            AppEvent::Check(command) => self.check(&command),
+            AppEvent::Exit => {
+                self.shutdown();
+                event_loop.exit();
+            }
+            AppEvent::Playback(event) => self.playback_event(event),
+            AppEvent::Startup(result) => {
+                if let Some(worker) = self.startup_worker.take() {
+                    let _ = worker.join();
+                }
+                if self.window.as_ref().is_none_or(|view| !view.visible())
+                    && let Err(message) = &result
+                    && let Some(tray) = &self.tray
+                {
+                    tray.warning(message);
+                }
+                self.model.settings.finish(result);
+                self.redraw();
+            }
+            AppEvent::Access(event) => {
+                if let Some(view) = self
+                    .window
+                    .as_mut()
+                    .filter(|view| view.window.id() == event.window_id)
+                {
+                    match event.window_event {
+                        accesskit_winit::WindowEvent::InitialTreeRequested => {
+                            view.egui_context.enable_accesskit()
+                        }
+                        accesskit_winit::WindowEvent::ActionRequested(request) => {
+                            view.egui_state.on_accesskit_action_request(request)
+                        }
+                        accesskit_winit::WindowEvent::AccessibilityDeactivated => {
+                            view.egui_context.disable_accesskit()
+                        }
+                    }
+                    view.window.request_redraw();
+                }
+            }
         }
     }
 
     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
         self.update_control_flow(event_loop);
     }
-
     fn exiting(&mut self, _event_loop: &ActiveEventLoop) {
-        if let Some(runtime) = self.runtime.take() {
-            let _ = runtime.stop();
-        }
-        self.tray = None;
-        self.instance = None;
-        self.window = None;
+        self.shutdown();
     }
 }
 
 struct WindowView {
-    window: Arc<Window>,
-    egui_context: egui::Context,
+    // Drop the painter and accessibility adapter before the HWND they use.
+    painter: Painter,
     egui_state: egui_winit::State,
-    painter: egui_wgpu::winit::Painter,
+    egui_context: egui::Context,
     assets: view::VisualAssets,
-    commands: Vec<UiCommand>,
     preview_tick: Instant,
+    repaint_at: Option<Instant>,
+    occluded: bool,
+    #[cfg(feature = "simulation-only")]
+    first_frame: bool,
+    window: Window,
 }
 
 impl WindowView {
-    fn create(event_loop: &ActiveEventLoop) -> Result<Self, String> {
+    fn create(
+        event_loop: &ActiveEventLoop,
+        proxy: EventLoopProxy<AppEvent>,
+        simulation: bool,
+    ) -> Result<Self, String> {
         let (icon_rgba, width, height) = icon_pixels(64)?;
-        let icon = winit::window::Icon::from_rgba(icon_rgba, width, height)
-            .map_err(|error| format!("无法创建窗口图标（{error}）。"))?;
+        let icon =
+            winit::window::Icon::from_rgba(icon_rgba, width, height).map_err(|e| e.to_string())?;
         let attributes = WindowAttributes::default()
-            .with_title("Biostar 灯控 · 原型")
+            .with_title(title(simulation))
             .with_inner_size(LogicalSize::new(1090.0, 812.0))
             .with_min_inner_size(LogicalSize::new(900.0, 606.0))
+            .with_visible(false)
             .with_window_icon(Some(icon));
-        let window = Arc::new(
-            event_loop
-                .create_window(attributes)
-                .map_err(|error| error.to_string())?,
-        );
+        let window = event_loop
+            .create_window(attributes)
+            .map_err(|e| e.to_string())?;
+        let painter = Painter::new(&window)?;
         let egui_context = egui::Context::default();
-        view::install_style(&egui_context, load_chinese_font());
+        view::install_style(&egui_context, led_win::system_chinese_font());
         let assets = view::load_icon(&egui_context);
-        let mut painter = pollster::block_on(egui_wgpu::winit::Painter::new(
-            egui_context.clone(),
-            egui_wgpu::WgpuConfiguration::default(),
-            1,
-            None,
-            false,
-            true,
-        ));
-        pollster::block_on(painter.set_window(ViewportId::ROOT, Some(window.clone())))
-            .map_err(|error| error.to_string())?;
-        let egui_state = egui_winit::State::new(
+        let mut egui_state = egui_winit::State::new(
             egui_context.clone(),
             ViewportId::ROOT,
-            window.as_ref(),
-            None,
+            &window,
+            Some(window.scale_factor() as f32),
             None,
             Some(8192),
         );
+        egui_state.init_accesskit(&window, proxy);
+        window.set_visible(true);
         Ok(Self {
+            painter,
             window,
             egui_context,
             egui_state,
-            painter,
             assets,
-            commands: Vec::new(),
             preview_tick: Instant::now(),
+            repaint_at: None,
+            occluded: false,
+            #[cfg(feature = "simulation-only")]
+            first_frame: true,
         })
     }
 
-    fn render(&mut self, model: &mut DesktopModel) -> Result<(), String> {
-        if self.window.inner_size().width == 0 || self.window.inner_size().height == 0 {
-            return Ok(());
-        }
-        let raw_input = self.egui_state.take_egui_input(&self.window);
-        let full_output = self.egui_context.run(raw_input, |context| {
-            self.commands = view::show(context, model, &self.assets);
-        });
-        self.egui_state
-            .handle_platform_output(&self.window, full_output.platform_output);
-        let pixels_per_point = full_output.pixels_per_point;
-        let primitives = self
-            .egui_context
-            .tessellate(full_output.shapes, pixels_per_point);
-        self.painter.paint_and_update_textures(
-            ViewportId::ROOT,
-            pixels_per_point,
-            [17.0 / 255.0, 15.0 / 255.0, 25.0 / 255.0, 1.0],
-            &primitives,
-            &full_output.textures_delta,
-            Vec::new(),
-        );
-        Ok(())
+    fn visible(&self) -> bool {
+        let size = self.window.inner_size();
+        !self.occluded
+            && !self.window.is_minimized().unwrap_or(false)
+            && size.width > 0
+            && size.height > 0
     }
-}
 
-pub fn install_tray_handlers(proxy: EventLoopProxy<AppEvent>) {
-    let tray_proxy = proxy.clone();
-    TrayIconEvent::set_event_handler(Some(move |event: TrayIconEvent| {
-        if let TrayIconEvent::Click {
-            button: MouseButton::Left,
-            button_state: tray_icon::MouseButtonState::Up,
-            ..
-        } = event
+    fn render(&mut self, model: &mut DesktopModel) -> Result<Vec<UiCommand>, String> {
+        let input = self.egui_state.take_egui_input(&self.window);
+        let mut commands = Vec::new();
+        let output = self.egui_context.run(input, |ctx| {
+            commands = view::show(ctx, model, &self.assets);
+        });
+        let (frame, platform, viewports) = egui_directx11::split_output(output);
+        self.egui_state
+            .handle_platform_output(&self.window, platform);
+        self.repaint_at = viewports
+            .get(&ViewportId::ROOT)
+            .and_then(|vp| Instant::now().checked_add(vp.repaint_delay));
+        self.painter
+            .paint(&self.window, &self.egui_context, frame)?;
+        #[cfg(feature = "simulation-only")]
         {
-            let _ = tray_proxy.send_event(AppEvent::Show);
+            crate::qa::count_paint();
+            if std::mem::take(&mut self.first_frame) {
+                crate::qa::report("shown", model);
+            }
         }
-    }));
-    MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
-        if MenuId::new(EXIT_MENU) == event.id {
-            let _ = proxy.send_event(AppEvent::Exit);
-        } else if MenuId::new(SHOW_MENU) == event.id {
-            let _ = proxy.send_event(AppEvent::Show);
-        }
-    }));
+        Ok(commands)
+    }
 }
 
 fn icon_pixels(size: u32) -> Result<(Vec<u8>, u32, u32), String> {
@@ -441,14 +584,4 @@ fn icon_pixels(size: u32) -> Result<(Vec<u8>, u32, u32), String> {
         .resize_exact(size, size, image::imageops::FilterType::Lanczos3)
         .to_rgba8();
     Ok((image.into_raw(), size, size))
-}
-
-fn load_chinese_font() -> Option<Vec<u8>> {
-    let fonts = std::env::var_os("WINDIR")
-        .map(std::path::PathBuf::from)
-        .unwrap_or_else(|| std::path::PathBuf::from(r"C:\Windows"))
-        .join("Fonts");
-    ["msyh.ttc", "msyh.ttf", "simhei.ttf"]
-        .into_iter()
-        .find_map(|name| std::fs::read(fonts.join(name)).ok())
 }

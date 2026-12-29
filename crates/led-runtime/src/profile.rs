@@ -27,16 +27,6 @@ pub struct LightingProfiles {
 }
 
 impl LightingProfiles {
-    pub fn open_local() -> Result<Self, String> {
-        let base = std::env::var_os("LOCALAPPDATA")
-            .map(PathBuf::from)
-            .filter(|path| path.is_absolute())
-            .ok_or_else(|| "无法定位当前用户的本地应用数据目录。".to_owned())?;
-        Ok(Self::new(
-            base.join("BiostarLedControl").join("lighting.json"),
-        ))
-    }
-
     pub fn new(path: impl Into<PathBuf>) -> Self {
         Self {
             path: path.into(),

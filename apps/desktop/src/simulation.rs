@@ -1,83 +1,86 @@
-use std::path::PathBuf;
+use led_core::{ApplyResult, HeaderRegisters, LedState, LedZone, RgbColor};
+use led_runtime::{LightingDevice, LightingProfiles};
+use std::cell::RefCell;
 
-use led_core::{LedState, LedZone, RgbColor};
-use led_runtime::{
-    LightingDevice, LightingProfiles, PlaybackRuntime, RuntimeSnapshot, SystemClock,
-};
-
-/// A fixed two-zone device used by the P2 prototype. It has no hardware or driver access.
+/// The same transaction code as the controller, backed only by a register array.
 pub struct SimulatedDevice {
-    zones: [LedState; 2],
+    registers: RefCell<[u8; 256]>,
 }
 
 impl Default for SimulatedDevice {
     fn default() -> Self {
+        let mut registers = [0u8; 256];
+        registers[0x97] = 0x26;
+        registers[0x9c..=0x9f].copy_from_slice(&[0xad, 0x91, 0xff, 0x81]);
+        registers[0xa4..=0xa7].copy_from_slice(&[0x89, 0x2b, 0xb5, 0xff]);
         Self {
-            zones: [
-                LedState::new(true, 0x01, RgbColor::new(173, 145, 255), true),
-                LedState::new(false, 0x09, RgbColor::new(43, 181, 255), true),
-            ],
+            registers: RefCell::new(registers),
         }
     }
 }
 
 impl SimulatedDevice {
-    pub fn spawn(profiles: LightingProfiles) -> Result<PlaybackRuntime, String> {
-        PlaybackRuntime::spawn(Self::default(), SystemClock::default(), profiles)
-    }
-
-    pub fn prototype_profiles() -> LightingProfiles {
-        if let Some(path) = std::env::var_os("BIOSTAR_LED_PROTOTYPE_CONFIG") {
-            return LightingProfiles::new(PathBuf::from(path));
+    pub fn prototype_profiles() -> Result<LightingProfiles, String> {
+        let base = led_win::local_app_data()?.join("BiostarLedControl");
+        if cfg!(feature = "simulation-only")
+            && let Some(path) = std::env::var_os("BIOSTAR_LED_PROTOTYPE_CONFIG")
+        {
+            let path = std::path::PathBuf::from(path);
+            let parent = path
+                .parent()
+                .and_then(|dir| dir.canonicalize().ok())
+                .ok_or("模拟配置的目录必须存在。")?;
+            if !path.is_absolute()
+                || (base.is_dir()
+                    && parent.as_os_str().eq_ignore_ascii_case(
+                        base.canonicalize().map_err(|e| e.to_string())?.as_os_str(),
+                    ))
+            {
+                return Err("模拟配置必须使用独立的绝对路径。".into());
+            }
+            return Ok(LightingProfiles::new(path));
         }
-        let base = std::env::var_os("LOCALAPPDATA")
-            .map(PathBuf::from)
-            .unwrap_or_else(std::env::temp_dir);
-        LightingProfiles::new(
-            base.join("BiostarLedControl")
-                .join("prototype")
-                .join("lighting.json"),
-        )
+        Ok(LightingProfiles::new(
+            base.join("prototype").join("lighting.json"),
+        ))
     }
 }
 
 impl LightingDevice for SimulatedDevice {
     fn read(&mut self, zone: LedZone) -> Result<LedState, String> {
-        Ok(self.zones[slot(zone)])
+        HeaderRegisters::read(zone, |r| Ok(self.registers.borrow()[r as usize]))
+            .map_err(|e| e.to_string())
     }
 
-    fn apply(
-        &mut self,
-        frame: &[(LedZone, Option<RgbColor>)],
-    ) -> Result<Vec<(LedZone, LedState)>, String> {
-        let mut changed = Vec::with_capacity(frame.len());
-        for &(zone, color) in frame {
-            let state = &mut self.zones[slot(zone)];
-            match color {
-                Some(color) => {
-                    *state = LedState::new(true, zone.solid_mode(), color, true);
-                }
-                None => {
-                    state.enabled = false;
-                }
-            }
-            changed.push((zone, *state));
-        }
-        Ok(changed)
+    fn apply(&mut self, frame: &[(LedZone, Option<RgbColor>)]) -> Result<ApplyResult, String> {
+        #[cfg(feature = "simulation-only")]
+        crate::qa::count_frame(frame.len())?;
+        HeaderRegisters::apply(
+            frame,
+            |r| Ok(self.registers.borrow()[r as usize]),
+            |r, value| {
+                self.registers.borrow_mut()[r as usize] = value;
+                #[cfg(feature = "simulation-only")]
+                crate::qa::count_write();
+                Ok(())
+            },
+        )
+        .map_err(|e| e.to_string())
     }
 }
 
-fn slot(zone: LedZone) -> usize {
-    match zone {
-        LedZone::RgbHeader => 0,
-        LedZone::Io => 1,
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn simulation_uses_reserved_bits_and_only_changes_the_chosen_zone() {
+        let mut device = SimulatedDevice::default();
+        let before = device.read(LedZone::RgbHeader).unwrap();
+        let green = RgbColor::new(0, 255, 0);
+        let states = device.apply(&[(LedZone::Io, Some(green))]).unwrap();
+        assert_eq!(states[0].1, LedState::new(true, 0x89, green, true));
+        assert_eq!(device.read(LedZone::RgbHeader).unwrap(), before);
+        device.apply(&[(LedZone::Io, None)]).unwrap();
+        assert_eq!(device.registers.borrow()[0x97], 0x26);
     }
-}
-
-pub fn initialize_runtime(
-    runtime: &PlaybackRuntime,
-    auto_start: bool,
-    initial_zone: Option<LedZone>,
-) -> Result<RuntimeSnapshot, String> {
-    runtime.handle().initialize(auto_start, initial_zone)
 }

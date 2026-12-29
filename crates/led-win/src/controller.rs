@@ -51,6 +51,7 @@ pub enum BoardCompatibility {
     UnsupportedBoard { manufacturer: String, model: String },
     UnsupportedBios { current: String },
     VividRunning,
+    VividUnknown(String),
 }
 
 impl BoardCompatibility {
@@ -66,10 +67,11 @@ impl BoardCompatibility {
                 current: board.bios_version.clone(),
             };
         }
-        if board.vivid_running {
-            return Self::VividRunning;
+        match &board.vivid_running {
+            Ok(false) => Self::Compatible,
+            Ok(true) => Self::VividRunning,
+            Err(error) => Self::VividUnknown(error.clone()),
         }
-        Self::Compatible
     }
 
     pub fn blocker(&self) -> Option<String> {
@@ -87,6 +89,7 @@ impl BoardCompatibility {
                 crate::diagnostics::REFERENCE_BIOS
             )),
             Self::VividRunning => Some("Vivid LED DJ 正在运行。退出后可连接灯区。".to_owned()),
+            Self::VividUnknown(message) => Some(message.clone()),
         }
     }
 }
@@ -180,7 +183,7 @@ impl LedController {
         operation: impl FnOnce(&crate::pawnio::Session<'_>) -> Result<T, LedError>,
     ) -> Result<T, LedError> {
         let _lock = SmbusLock::acquire().map_err(LedError::new)?;
-        if is_vivid_running() {
+        if is_vivid_running().map_err(LedError::new)? {
             return Err(LedError::new("Vivid LED DJ 已启动。退出后可重新连接灯区。"));
         }
 
@@ -244,9 +247,7 @@ impl LedController {
 }
 
 fn pawnio_library_path() -> Result<PathBuf, String> {
-    let program_files = std::env::var_os("ProgramFiles")
-        .ok_or_else(|| "无法确定 Program Files 路径。".to_owned())?;
-    Ok(PathBuf::from(program_files)
+    Ok(crate::environment::program_files()?
         .join("PawnIO")
         .join(PAWNIO_LIBRARY_NAME))
 }
@@ -298,7 +299,7 @@ fn byte_data_result(value: u64) -> Result<u8, String> {
     u8::try_from(value).map_err(|_| "控制器返回了无效的 SMBus 字节数据。".to_owned())
 }
 
-pub fn is_administrator() -> Result<bool, String> {
+pub(crate) fn process_token() -> Result<TokenHandle, String> {
     let mut raw_token: HANDLE = std::ptr::null_mut();
     let opened = unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut raw_token) };
     if opened == 0 {
@@ -310,7 +311,11 @@ pub fn is_administrator() -> Result<bool, String> {
     if raw_token.is_null() {
         return Err("无法检查当前进程的管理员权限（令牌句柄为空）。".to_owned());
     }
-    let token = TokenHandle(raw_token);
+    Ok(TokenHandle(raw_token))
+}
+
+pub fn is_administrator() -> Result<bool, String> {
+    let token = process_token()?;
     let mut elevation = TOKEN_ELEVATION::default();
     let mut returned = 0u32;
     let queried = unsafe {
@@ -334,7 +339,7 @@ pub fn is_administrator() -> Result<bool, String> {
     Ok(elevation.TokenIsElevated != 0)
 }
 
-struct TokenHandle(HANDLE);
+pub(crate) struct TokenHandle(pub(crate) HANDLE);
 
 impl Drop for TokenHandle {
     fn drop(&mut self) {
@@ -353,8 +358,18 @@ mod tests {
             manufacturer: manufacturer.to_owned(),
             model: model.to_owned(),
             bios_version: bios.to_owned(),
-            vivid_running: vivid,
+            vivid_running: Ok(vivid),
         }
+    }
+
+    #[test]
+    fn cannot_prove_vivid_is_absent_blocks_controller_access() {
+        let mut info = board("BIOSTAR Group", "B650MP-E PRO", "5.41", false);
+        info.vivid_running = Err("无法枚举进程".into());
+        assert_eq!(
+            BoardCompatibility::evaluate(&info).blocker().as_deref(),
+            Some("无法枚举进程")
+        );
     }
 
     #[test]
@@ -445,12 +460,12 @@ mod tests {
 
     #[test]
     fn library_path_is_restricted_to_program_files() {
-        let path = std::path::Path::new("C:\\Program Files")
-            .join("PawnIO")
-            .join(PAWNIO_LIBRARY_NAME);
+        let path = pawnio_library_path().unwrap();
+        assert!(path.is_absolute());
+        assert!(path.ends_with(r"PawnIO\PawnIOLib.dll"));
         assert_eq!(
-            path.to_string_lossy(),
-            "C:\\Program Files\\PawnIO\\PawnIOLib.dll"
+            path.parent().unwrap().parent().unwrap(),
+            crate::environment::program_files().unwrap()
         );
     }
 }

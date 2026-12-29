@@ -1,0 +1,17 @@
+{
+  "activeAtExit": 0,
+  "device": "in-memory registers",
+  "dualZoneTransactions": 9378,
+  "elapsedMs": 1800000,
+  "framePeriodMs": 190,
+  "maxConcurrent": 1,
+  "maxIntervalMs": 391,
+  "minIntervalFollowingSlowMs": 366,
+  "minIntervalMs": 169,
+  "registerWrites": 37199,
+  "slowTransactions280ms": 96,
+  "staticPeriodicCalls": 0,
+  "staticSeconds": 42,
+  "transactions": 9378,
+  "wallClockFrameLimit": 9474
+}

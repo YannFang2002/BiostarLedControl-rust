@@ -3,19 +3,25 @@ name = "biostar-led-control-desktop"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
+build = "build.rs"
+
+[features]
+# Non-elevated QA build. This feature always forces the isolated in-memory device.
+simulation-only = []
 
 [[bin]]
 name = "biostar-led-control-desktop"
 path = "src/main.rs"
+test = false
+bench = false
 
 [dependencies]
 egui = { workspace = true }
-egui-wgpu = { workspace = true }
+egui-directx11 = { workspace = true }
+directx = { workspace = true }
 egui-winit = { workspace = true }
 image = { workspace = true }
 led-core = { path = "../../crates/led-core" }
 led-runtime = { path = "../../crates/led-runtime" }
 led-win = { path = "../../crates/led-win" }
-pollster = { workspace = true }
-tray-icon = { workspace = true }
 winit = { workspace = true }
