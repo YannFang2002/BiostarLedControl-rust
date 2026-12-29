@@ -23,20 +23,25 @@ pub struct SavedLighting {
 pub struct LightingProfiles {
     path: PathBuf,
     saved: [Option<SavedLighting>; 2],
+    read_failed: bool,
 }
 
 impl LightingProfiles {
-    pub fn open_local() -> Self {
+    pub fn open_local() -> Result<Self, String> {
         let base = std::env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
-            .unwrap_or_default();
-        Self::new(base.join("BiostarLedControl").join("lighting.json"))
+            .filter(|path| path.is_absolute())
+            .ok_or_else(|| "无法定位当前用户的本地应用数据目录。".to_owned())?;
+        Ok(Self::new(
+            base.join("BiostarLedControl").join("lighting.json"),
+        ))
     }
 
     pub fn new(path: impl Into<PathBuf>) -> Self {
         Self {
             path: path.into(),
             saved: [None, None],
+            read_failed: false,
         }
     }
 
@@ -54,18 +59,24 @@ impl LightingProfiles {
 
     pub fn reload(&mut self) -> Option<String> {
         self.saved = [None, None];
+        self.read_failed = true;
         let bytes = match fs::read(&self.path) {
             Ok(bytes) => bytes,
-            Err(error) if error.kind() == io::ErrorKind::NotFound => return None,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {
+                self.read_failed = false;
+                return None;
+            }
             Err(_) => return Some(READ_WARNING.to_owned()),
         };
-        let Ok(document) = serde_json::from_slice::<Value>(&bytes) else {
+        let bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(&bytes);
+        let Ok(document) = serde_json::from_slice::<Value>(bytes) else {
             return Some(READ_WARNING.to_owned());
         };
         let Some(entries) = document.as_object() else {
             return Some(READ_WARNING.to_owned());
         };
 
+        self.read_failed = false;
         let mut invalid = false;
         for (id, entry) in entries {
             let Some(zone) = LedZone::find(id) else {
@@ -81,6 +92,11 @@ impl LightingProfiles {
     }
 
     pub fn remember(&mut self, zone: LedZone, setting: SavedLighting) -> Result<(), String> {
+        if self.read_failed {
+            return Err(
+                "灯光已应用。原配置无法读取，已保留原文件。修复后请重新启动灯控。".to_owned(),
+            );
+        }
         if !(1..=5).contains(&setting.scene.speed) {
             return Err(SAVE_WARNING.to_owned());
         }
@@ -134,7 +150,13 @@ fn parse_saved(value: &Value) -> Option<SavedLighting> {
             "effect" => effect = Some(LightingEffect::parse(value.as_str()?)?),
             "color" => color = Some(RgbColor::parse(value.as_str()?)?),
             "speed" => {
-                let value = value.as_i64()?;
+                // JsonSerializerDefaults.Web also accepts quoted integer values.
+                let value = match value {
+                    Value::String(text) if text.bytes().all(|byte| byte.is_ascii_digit()) => {
+                        text.parse::<i64>().ok()?
+                    }
+                    _ => value.as_i64()?,
+                };
                 if !(1..=5).contains(&value) {
                     return None;
                 }
@@ -159,19 +181,27 @@ fn save_document(path: &Path, entries: &Map<String, Value>) -> io::Result<()> {
     }
 
     let temporary = temporary_path(path);
-    let result = write_document(&temporary, path, entries);
-    let _ = fs::remove_file(&temporary);
+    // An existing temporary file belongs to someone else. Only clean up our own file.
+    let file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&temporary)?;
+    let result = write_document(file, &temporary, path, entries);
+    if result.is_err() {
+        let _ = fs::remove_file(&temporary);
+    }
     result
 }
 
-fn write_document(temporary: &Path, path: &Path, entries: &Map<String, Value>) -> io::Result<()> {
+fn write_document(
+    mut file: fs::File,
+    temporary: &Path,
+    path: &Path,
+    entries: &Map<String, Value>,
+) -> io::Result<()> {
     let document = Value::Object(entries.clone());
     let mut bytes = serde_json::to_vec_pretty(&document).map_err(io::Error::other)?;
     bytes.push(b'\n');
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(temporary)?;
     file.write_all(&bytes)?;
     file.sync_all()?;
     drop(file);
@@ -266,7 +296,7 @@ mod tests {
         fs::write(
             &path,
             r#"{
-              "LED-H1": {"ENABLED": true, "Effect": "1", "Color": "ff0000", "Speed": 3},
+              "LED-H1": {"ENABLED": true, "Effect": "1", "Color": "ff0000", "Speed": "3"},
               "led-io": {"enabled": false, "effect": "Sunset", "color": "AD91FF", "speed": 5},
               "unknown": {"enabled": "not-a-boolean"}
             }"#,
@@ -290,7 +320,7 @@ mod tests {
             json!(42),
             json!({"enabled": [], "effect": "Blink"}),
             json!({"enabled": true, "effect": "Blink", "color": "011CCC", "speed": 99}),
-            json!({"enabled": true, "effect": "Blink", "color": "011CCC", "speed": "3"}),
+            json!({"enabled": true, "effect": "Blink", "color": "011CCC", "speed": "3.0"}),
             json!({"effect": "Blink", "color": "011CCC", "speed": 3}),
             json!({"enabled": true, "effect": "8", "color": "011CCC", "speed": 3}),
         ];
@@ -321,7 +351,11 @@ mod tests {
         assert_eq!(profiles.reload(), Some(READ_WARNING.to_owned()));
         assert_eq!(profiles.get(LedZone::RgbHeader), None);
         assert_eq!(profiles.get(LedZone::Io), None);
+        assert!(profiles.remember(LedZone::Io, second_setting()).is_err());
         assert_eq!(fs::read(&path).unwrap(), before);
+        fs::write(&path, b"\xEF\xBB\xBF{}").unwrap();
+        assert_eq!(profiles.reload(), None);
+        profiles.remember(LedZone::Io, second_setting()).unwrap();
     }
 
     #[test]

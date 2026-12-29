@@ -11,7 +11,7 @@ use crate::scheduler::FrameScheduler;
 pub const FRAME_INTERVAL: Duration = Duration::from_millis(190);
 const WORKER_CLOSED: &str = "灯光播放后台已停止。";
 
-pub trait LightingDevice: Send + 'static {
+pub trait LightingDevice: 'static {
     fn read(&mut self, zone: LedZone) -> Result<LedState, String>;
 
     fn apply(
@@ -88,7 +88,25 @@ pub struct ApplyOutcome {
     pub snapshot: RuntimeSnapshot,
 }
 
+/// Non-blocking commands used by the native event loop. Every submission has one completion.
+#[derive(Debug, Clone, Copy)]
+pub enum PlaybackRequest {
+    Initialize {
+        auto_start: bool,
+        initial_zone: Option<LedZone>,
+    },
+    Read(LedZone),
+    Apply(LedZone, SavedLighting),
+}
+
+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
+pub enum PlaybackEvent {
+    Completed,
+    PlaybackFailed,
+}
+
 enum Command {
+    Post(PlaybackRequest),
     Initialize {
         auto_start: bool,
         initial_zone: Option<LedZone>,
@@ -118,6 +136,12 @@ pub struct PlaybackHandle {
 }
 
 impl PlaybackHandle {
+    pub fn post(&self, request: PlaybackRequest) -> Result<(), String> {
+        self.commands
+            .send(Command::Post(request))
+            .map_err(|_| WORKER_CLOSED.to_owned())
+    }
+
     pub fn snapshot(&self) -> RuntimeSnapshot {
         lock_snapshot(&self.snapshot).clone()
     }
@@ -171,9 +195,20 @@ pub struct PlaybackRuntime {
 impl PlaybackRuntime {
     pub fn spawn<D, C>(device: D, clock: C, profiles: LightingProfiles) -> Result<Self, String>
     where
-        D: LightingDevice,
+        D: LightingDevice + Send,
         C: Clock,
     {
+        Self::spawn_with(move || device, clock, profiles, |_| {})
+    }
+
+    /// Constructs and drops a thread-affine device on its owning worker. The notification
+    /// must only enqueue a UI event, never wait for another command on this worker.
+    pub fn spawn_with<D: LightingDevice, C: Clock>(
+        create_device: impl FnOnce() -> D + Send + 'static,
+        clock: C,
+        profiles: LightingProfiles,
+        notify: impl Fn(PlaybackEvent) + Send + 'static,
+    ) -> Result<Self, String> {
         let snapshot = Arc::new(Mutex::new(RuntimeSnapshot {
             saved: profiles.all(),
             ..RuntimeSnapshot::default()
@@ -188,7 +223,9 @@ impl PlaybackRuntime {
             .name("biostar-led-playback".to_owned())
             .spawn(move || {
                 Worker {
-                    device,
+                    device: create_device(),
+                    initialized: false,
+                    notify: Box::new(notify),
                     clock,
                     profiles,
                     scheduler: FrameScheduler::default(),
@@ -241,6 +278,8 @@ impl Drop for PlaybackRuntime {
 
 struct Worker<D, C> {
     device: D,
+    initialized: bool,
+    notify: Box<dyn Fn(PlaybackEvent)>,
     clock: C,
     profiles: LightingProfiles,
     scheduler: FrameScheduler,
@@ -278,6 +317,9 @@ where
                 None => {
                     let previous = next_tick.unwrap_or_else(Instant::now);
                     self.process_due_frame();
+                    if !self.current_snapshot().connected {
+                        (self.notify)(PlaybackEvent::PlaybackFailed);
+                    }
                     next_tick = self
                         .needs_timer()
                         .then(|| next_deadline(previous, Instant::now()));
@@ -288,6 +330,22 @@ where
 
     fn handle_command(&mut self, command: Command) -> bool {
         match command {
+            Command::Post(request) => {
+                match request {
+                    PlaybackRequest::Initialize {
+                        auto_start,
+                        initial_zone,
+                    } => {
+                        self.initialize(auto_start, initial_zone);
+                    }
+                    PlaybackRequest::Read(zone) => self.read(zone),
+                    PlaybackRequest::Apply(zone, lighting) => {
+                        self.apply(zone, lighting);
+                    }
+                }
+                (self.notify)(PlaybackEvent::Completed);
+                true
+            }
             Command::Initialize {
                 auto_start,
                 initial_zone,
@@ -329,6 +387,10 @@ where
     }
 
     fn initialize(&mut self, auto_start: bool, initial_zone: Option<LedZone>) -> RuntimeSnapshot {
+        if self.initialized {
+            return self.current_snapshot();
+        }
+        self.initialized = true;
         let warning = self.profiles.reload();
         self.update(|snapshot| {
             snapshot.profile_warning = warning;
@@ -368,6 +430,11 @@ where
     }
 
     fn apply(&mut self, zone: LedZone, lighting: SavedLighting) -> ApplyOutcome {
+        // A timed frame may have failed while this command was waiting in the queue.
+        // Preserve the underlying failure and require an explicit read before writing.
+        if !self.current_snapshot().connected {
+            return self.failed_apply();
+        }
         self.write_settings(zone, &[(zone, lighting)], true)
     }
 
@@ -431,8 +498,10 @@ where
             "已恢复各灯区保存的灯光设置。".to_owned()
         } else if self.scheduler.scene(selected).is_some() {
             "软件灯效播放中，关闭窗口后将在托盘继续播放。".to_owned()
+        } else if settings[0].1.enabled {
+            format!("{} 已设为常亮。", selected.name())
         } else {
-            format!("已读取 {} 的控制器状态。", selected.name())
+            format!("{} 已关闭。", selected.name())
         };
         self.update(|snapshot| {
             snapshot.connected = true;
@@ -1027,6 +1096,11 @@ mod tests {
         clock.advance(FRAME_INTERVAL);
         handle.tick().unwrap();
         assert_eq!(control.apply_calls(), 2, "失败后不得继续重试写入");
+        let blocked = handle.apply(LedZone::Io, solid(green())).unwrap();
+        assert!(blocked.confirmed.is_none() && !blocked.profile_saved);
+        assert!(blocked.snapshot.message.contains("模拟写入失败"));
+        assert!(!handle.initialize(true, None).unwrap().connected);
+        assert_eq!(control.apply_calls(), 2, "必须显式读取后才能重新写入");
         let mut reloaded = LightingProfiles::new(path);
         assert_eq!(reloaded.reload(), None);
         assert_eq!(reloaded.get(LedZone::RgbHeader), Some(h1));
@@ -1047,6 +1121,53 @@ mod tests {
         assert!(!snapshot.connected);
         assert_eq!(snapshot.playing_scene(LedZone::RgbHeader), None);
         assert!(snapshot.message.contains("模拟读取失败"));
+    }
+
+    #[test]
+    fn posted_commands_do_not_block_the_ui_and_frame_failure_wakes_it() {
+        use super::{PlaybackEvent, PlaybackRequest, SystemClock};
+        let temp = TempDirectory::new();
+        let control = FakeControl::new();
+        let fake = Arc::clone(&control);
+        let (events, received) = mpsc::channel();
+        let runtime = PlaybackRuntime::spawn_with(
+            move || FakeDevice { control: fake },
+            SystemClock::default(),
+            LightingProfiles::new(temp.path().join("lighting.json")),
+            move |event| {
+                let _ = events.send(event);
+            },
+        )
+        .unwrap();
+        let handle = runtime.handle();
+        let wait = || received.recv_timeout(Duration::from_secs(3)).unwrap();
+        handle
+            .post(PlaybackRequest::Initialize {
+                auto_start: false,
+                initial_zone: Some(LedZone::Io),
+            })
+            .unwrap();
+        assert_eq!(wait(), PlaybackEvent::Completed);
+        assert_eq!(handle.snapshot().selected_zone, LedZone::Io);
+        control.block_next_apply();
+        handle
+            .post(PlaybackRequest::Apply(
+                LedZone::Io,
+                dynamic(LightingEffect::Rainbow, red(), 3),
+            ))
+            .unwrap();
+        control.wait_for_apply_entered();
+        assert!(handle.snapshot().busy && received.try_recv().is_err());
+        control.release_apply();
+        assert_eq!(wait(), PlaybackEvent::Completed);
+        control.set_fail_next_apply();
+        assert_eq!(wait(), PlaybackEvent::PlaybackFailed);
+        assert!(!handle.snapshot().connected);
+        handle.post(PlaybackRequest::Read(LedZone::Io)).unwrap();
+        assert_eq!(wait(), PlaybackEvent::Completed);
+        assert!(handle.snapshot().connected);
+        runtime.stop();
+        assert!(handle.post(PlaybackRequest::Read(LedZone::Io)).is_err());
     }
 
     #[test]
