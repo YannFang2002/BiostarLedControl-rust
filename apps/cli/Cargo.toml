@@ -1,0 +1,13 @@
+[package]
+name = "biostar-led-control-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "BiostarLedControl"
+path = "src/main.rs"
+
+[dependencies]
+led-core = { path = "../../crates/led-core" }
+led-win = { path = "../../crates/led-win" }

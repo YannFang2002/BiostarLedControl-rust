@@ -1,0 +1,7 @@
+/target/
+/artifacts/
+*.pdb
+*.dmp
+*.log
+**/local-*.json
+**/test-output/
