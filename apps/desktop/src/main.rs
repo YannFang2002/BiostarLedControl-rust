@@ -7,6 +7,7 @@ mod view;
 use std::process::ExitCode;
 
 use led_core::LedZone;
+use led_win::Acquire;
 use model::DesktopModel;
 use native::{AppEvent, NativeApp};
 use winit::event_loop::EventLoop;
@@ -30,6 +31,11 @@ fn main() -> ExitCode {
 
 fn launch() -> Result<(), (String, u8)> {
     let options = parse_options(std::env::args().skip(1)).map_err(|error| (error, 2))?;
+    let Acquire::Primary(single_instance) =
+        led_win::acquire_prototype(!options.startup).map_err(|error| (error, 1))?
+    else {
+        return Ok(());
+    };
     let profiles = simulation::SimulatedDevice::prototype_profiles();
     let runtime = simulation::SimulatedDevice::spawn(profiles).map_err(|error| (error, 1))?;
     let snapshot = simulation::initialize_runtime(&runtime, options.startup, options.zone)
@@ -42,8 +48,16 @@ fn launch() -> Result<(), (String, u8)> {
     let event_loop = EventLoop::<AppEvent>::with_user_event()
         .build()
         .map_err(|error| (format!("无法启动窗口事件循环（{error}）。"), 1))?;
-    native::install_tray_handlers(event_loop.create_proxy());
-    let mut app = NativeApp::new(runtime, model, event_loop.create_proxy(), options.startup);
+    let proxy = event_loop.create_proxy();
+    native::install_tray_handlers(proxy.clone());
+    let show_proxy = event_loop.create_proxy();
+    let mut single_instance = single_instance;
+    single_instance
+        .listen(move || {
+            let _ = show_proxy.send_event(AppEvent::Show);
+        })
+        .map_err(|error| (error, 1))?;
+    let mut app = NativeApp::new(runtime, model, proxy, options.startup, single_instance);
     event_loop
         .run_app(&mut app)
         .map_err(|error| (format!("桌面事件循环异常退出（{error}）。"), 1))

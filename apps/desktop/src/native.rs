@@ -4,6 +4,7 @@ use std::time::{Duration, Instant};
 
 use egui::ViewportId;
 use led_runtime::{PlaybackHandle, PlaybackRuntime};
+use led_win::SingleInstance;
 use tray_icon::menu::{Menu, MenuEvent, MenuId, MenuItem};
 use tray_icon::{MouseButton, TrayIcon, TrayIconBuilder, TrayIconEvent};
 use winit::application::ApplicationHandler;
@@ -33,6 +34,7 @@ pub struct NativeApp {
     tray: Option<TrayIcon>,
     window: Option<WindowView>,
     should_window: bool,
+    instance: Option<SingleInstance>,
 }
 
 impl NativeApp {
@@ -41,6 +43,7 @@ impl NativeApp {
         model: DesktopModel,
         proxy: EventLoopProxy<AppEvent>,
         startup_mode: bool,
+        instance: SingleInstance,
     ) -> Self {
         let handle = runtime.handle();
         Self {
@@ -52,6 +55,7 @@ impl NativeApp {
             tray: None,
             window: None,
             should_window: !startup_mode,
+            instance: Some(instance),
         }
     }
 
@@ -129,6 +133,7 @@ impl NativeApp {
             let _ = runtime.stop();
         }
         self.tray = None;
+        self.instance = None;
         event_loop.exit();
     }
 
@@ -320,6 +325,7 @@ impl ApplicationHandler<AppEvent> for NativeApp {
             let _ = runtime.stop();
         }
         self.tray = None;
+        self.instance = None;
         self.window = None;
     }
 }

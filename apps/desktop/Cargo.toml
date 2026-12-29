@@ -15,6 +15,7 @@ egui-winit = { workspace = true }
 image = { workspace = true }
 led-core = { path = "../../crates/led-core" }
 led-runtime = { path = "../../crates/led-runtime" }
+led-win = { path = "../../crates/led-win" }
 pollster = { workspace = true }
 tray-icon = { workspace = true }
 winit = { workspace = true }
