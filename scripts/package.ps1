@@ -70,9 +70,9 @@ Rust 依赖和字体许可见 licenses 目录。源代码位于工程仓库，�
     [IO.File]::WriteAllLines((Join-Path $stage 'SHA256SUMS'),$sum,[Text.UTF8Encoding]::new($false))
     $null=New-Item -ItemType Directory -Path $package -Force
     Copy-Item (Join-Path $stage '*') $package -Recurse
-    Compress-Archive -Path (Join-Path $package '*') -DestinationPath $zip -CompressionLevel Optimal
-    $summary=[ordered]@{createdUtc=[datetime]::UtcNow.ToString('o');commit=(git rev-parse HEAD);toolchain=(rustc -V);zipBytes=(Get-Item $zip).Length;files=(Get-ChildItem $package -Recurse -File).Count;uncompressedBytes=((Get-ChildItem $package -Recurse -File|Measure-Object Length -Sum).Sum);zipSha256=(Get-FileHash $zip).Hash;moduleSha256=$actual}
-    $summary.shaManifestExcludes=@('package-metadata.json','SHA256SUMS')
+    $payload=Get-ChildItem $package -Recurse -File
+    $summary=[ordered]@{createdUtc=[datetime]::UtcNow.ToString('o');commit=(git rev-parse HEAD);toolchain=(rustc -V);files=($payload.Count+1);uncompressedBytes=(($payload|Measure-Object Length -Sum).Sum);moduleSha256=$actual;shaManifestExcludes=@('package-metadata.json','SHA256SUMS')}
     $summary|ConvertTo-Json|Set-Content (Join-Path $package 'package-metadata.json') -Encoding utf8NoBOM
+    Compress-Archive -Path (Join-Path $package '*') -DestinationPath $zip -CompressionLevel Optimal
     Write-Host ($summary|ConvertTo-Json)
 } finally { Pop-Location; if(Test-Path $stage){Remove-Item $stage -Recurse -Force} }
