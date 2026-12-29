@@ -1,7 +1,7 @@
 use std::io::{self, Write};
 use std::process::ExitCode;
 
-use led_core::LedZone;
+use led_core::{LedState, LedZone, RgbColor};
 use led_win::diagnostics::{DriverFileDiagnostics, DriverServiceDiagnostics};
 use led_win::{BoardCompatibility, BoardDiagnostics, LedController};
 
@@ -14,6 +14,8 @@ BiostarLedControl
   probe                           显示主板、驱动和灯区状态
   probe --controller              读取两个灯区的控制器状态
   probe --controller --zone <id>   读取单个灯区的控制器状态
+  set --zone <id> --color <RRGGBB> 将单个灯区设为常亮颜色
+  off --zone <id>                   关闭单个灯区
 ";
 
 #[derive(Debug, Eq, PartialEq)]
@@ -22,6 +24,13 @@ enum Command {
     Probe {
         controller: bool,
         zone: Option<LedZone>,
+    },
+    Set {
+        zone: LedZone,
+        color: RgbColor,
+    },
+    Off {
+        zone: LedZone,
     },
 }
 
@@ -52,6 +61,8 @@ fn execute(args: &[String], output: &mut dyn Write, error: &mut dyn Write) -> u8
             EXIT_OK
         }
         Ok(Command::Probe { controller, zone }) => probe(controller, zone, output, error),
+        Ok(Command::Set { zone, color }) => change(zone, Some(color), output, error),
+        Ok(Command::Off { zone }) => change(zone, None, output, error),
         Err(message) => usage_error(message, error),
     }
 }
@@ -75,6 +86,15 @@ fn parse_args(args: &[String]) -> Result<Command, String> {
                 zone: Some(zone),
             })
         }
+        ["set", "--zone", id, "--color", color] | ["set", "--color", color, "--zone", id] => {
+            let zone = LedZone::find(id).ok_or_else(|| zone_error(id))?;
+            let color = RgbColor::parse(color).ok_or_else(|| color_error(color))?;
+            Ok(Command::Set { zone, color })
+        }
+        ["off", "--zone", id] => {
+            let zone = LedZone::find(id).ok_or_else(|| zone_error(id))?;
+            Ok(Command::Off { zone })
+        }
         _ => Err("无法识别命令或参数。".to_owned()),
     }
 }
@@ -92,10 +112,67 @@ fn zone_error(id: &str) -> String {
     }
 }
 
+fn color_error(value: &str) -> String {
+    if value.trim().is_empty() || value.starts_with("--") {
+        "--color 需要六位十六进制 RGB 颜色。".to_owned()
+    } else {
+        format!("颜色“{value}”无效。需要六位十六进制 RGB 颜色。")
+    }
+}
+
 fn usage_error(message: impl AsRef<str>, error: &mut dyn Write) -> u8 {
     let _ = writeln!(error, "{}", message.as_ref());
     let _ = error.write_all(USAGE.as_bytes());
     EXIT_USAGE
+}
+
+fn change(
+    zone: LedZone,
+    color: Option<RgbColor>,
+    output: &mut dyn Write,
+    error: &mut dyn Write,
+) -> u8 {
+    let board = BoardDiagnostics::read();
+    if let Some(blocker) = BoardCompatibility::evaluate(&board).blocker() {
+        let _ = writeln!(error, "操作失败：{blocker}");
+        return EXIT_OPERATION_FAILED;
+    }
+
+    let controller = match LedController::connect(&board) {
+        Ok(controller) => controller,
+        Err(connect_error) => {
+            let _ = writeln!(error, "{} 操作失败：{}", zone.id(), connect_error.message());
+            return EXIT_OPERATION_FAILED;
+        }
+    };
+    let result = match color {
+        Some(color) => controller.set_color(zone, color),
+        None => controller.turn_off(zone),
+    };
+    match result {
+        Ok(state) => {
+            let _ = writeln!(output, "{}", change_message(zone, state));
+            EXIT_OK
+        }
+        Err(change_error) => {
+            let _ = writeln!(error, "{} 操作失败：{}", zone.id(), change_error.message());
+            EXIT_OPERATION_FAILED
+        }
+    }
+}
+
+fn change_message(zone: LedZone, state: LedState) -> String {
+    format!(
+        "{} {}，颜色 #{}，模式 0x{:02X}。",
+        zone.id(),
+        if state.enabled {
+            "已设为常亮"
+        } else {
+            "已关闭"
+        },
+        state.color,
+        state.mode
+    )
 }
 
 fn probe(
@@ -212,7 +289,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn parses_help_and_read_only_probe_forms() {
+    fn parses_help_probe_and_write_forms() {
         assert_eq!(parse_args(&[]), Ok(Command::Help));
         assert_eq!(parse_args(&["-h".to_owned()]), Ok(Command::Help));
         assert_eq!(parse_args(&["--help".to_owned()]), Ok(Command::Help));
@@ -242,12 +319,46 @@ mod tests {
                 zone: Some(LedZone::Io)
             })
         );
+        assert_eq!(
+            parse_args(&[
+                "set".to_owned(),
+                "--zone".to_owned(),
+                "LED-H1".to_owned(),
+                "--color".to_owned(),
+                "ff8000".to_owned()
+            ]),
+            Ok(Command::Set {
+                zone: LedZone::RgbHeader,
+                color: RgbColor::new(255, 128, 0)
+            })
+        );
+        assert_eq!(
+            parse_args(&[
+                "set".to_owned(),
+                "--color".to_owned(),
+                "00ff80".to_owned(),
+                "--zone".to_owned(),
+                "led-io".to_owned()
+            ]),
+            Ok(Command::Set {
+                zone: LedZone::Io,
+                color: RgbColor::new(0, 255, 128)
+            })
+        );
+        assert_eq!(
+            parse_args(&["off".to_owned(), "--zone".to_owned(), "led-io".to_owned()]),
+            Ok(Command::Off { zone: LedZone::Io })
+        );
     }
 
     #[test]
-    fn rejects_unknown_commands_and_zone_values() {
+    fn rejects_incomplete_commands_unknown_zones_and_invalid_colors() {
         assert_eq!(
-            parse_args(&["set".to_owned()]),
+            parse_args(&["unknown".to_owned()]),
+            Err("无法识别命令或参数。".to_owned())
+        );
+        assert_eq!(
+            parse_args(&["set".to_owned(), "--zone".to_owned(), "led-h1".to_owned()]),
             Err("无法识别命令或参数。".to_owned())
         );
         assert_eq!(
@@ -268,10 +379,22 @@ mod tests {
             ]),
             Err("未知灯区“unknown”。可用灯区：led-h1, led-io。".to_owned())
         );
+        for color in ["FFF", "GG0000", "#FF0000", "FF000000"] {
+            assert_eq!(
+                parse_args(&[
+                    "set".to_owned(),
+                    "--zone".to_owned(),
+                    "led-h1".to_owned(),
+                    "--color".to_owned(),
+                    color.to_owned()
+                ]),
+                Err(format!("颜色“{color}”无效。需要六位十六进制 RGB 颜色。"))
+            );
+        }
     }
 
     #[test]
-    fn help_goes_to_stdout_without_claiming_write_commands() {
+    fn help_goes_to_stdout_and_lists_write_commands() {
         let mut output = Vec::new();
         let mut error = Vec::new();
         assert_eq!(
@@ -280,8 +403,26 @@ mod tests {
         );
         assert_eq!(String::from_utf8(output).unwrap(), USAGE);
         assert!(error.is_empty());
-        assert!(!USAGE.contains("set --zone"));
-        assert!(!USAGE.contains("off --zone"));
+        assert!(USAGE.contains("set --zone"));
+        assert!(USAGE.contains("off --zone"));
+    }
+
+    #[test]
+    fn confirmed_write_results_show_the_zone_state() {
+        assert_eq!(
+            change_message(
+                LedZone::RgbHeader,
+                LedState::new(true, 0x81, RgbColor::new(255, 0, 0), true)
+            ),
+            "led-h1 已设为常亮，颜色 #FF0000，模式 0x81。"
+        );
+        assert_eq!(
+            change_message(
+                LedZone::Io,
+                LedState::new(false, 0x89, RgbColor::new(0, 255, 0), true)
+            ),
+            "led-io 已关闭，颜色 #00FF00，模式 0x89。"
+        );
     }
 
     #[test]

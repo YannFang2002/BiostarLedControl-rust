@@ -206,6 +206,7 @@ mod tests {
     #[test]
     fn execute_accepts_exact_output_count_and_rejects_other_counts() {
         assert!(ensure_execute_result(0, 3, 3, "核验控制器").is_ok());
+        assert!(ensure_execute_result(0, 0, 0, "写入灯控寄存器").is_ok());
         assert_eq!(
             ensure_execute_result(0, 2, 3, "核验控制器").unwrap_err(),
             "核验控制器返回了不完整的数据。"
@@ -213,6 +214,10 @@ mod tests {
         assert_eq!(
             ensure_execute_result(0, 4, 3, "核验控制器").unwrap_err(),
             "核验控制器返回了不完整的数据。"
+        );
+        assert_eq!(
+            ensure_execute_result(0, 1, 0, "写入灯控寄存器").unwrap_err(),
+            "写入灯控寄存器返回了不完整的数据。"
         );
     }
 

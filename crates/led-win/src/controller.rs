@@ -1,7 +1,7 @@
 use std::fmt;
 use std::path::PathBuf;
 
-use led_core::{HeaderRegisters, LedState, LedZone, RegisterError};
+use led_core::{ApplyResult, HeaderRegisters, LedState, LedZone, RegisterError, RgbColor};
 use sha2::{Digest, Sha256};
 use windows_sys::Win32::Foundation::{CloseHandle, HANDLE};
 use windows_sys::Win32::Security::{
@@ -17,6 +17,7 @@ use crate::pawnio::{
 use crate::smbus::SmbusLock;
 
 const SMBUS_READ: u64 = 1;
+const SMBUS_WRITE: u64 = 0;
 const SMBUS_BYTE_DATA: u64 = 2;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -132,6 +133,52 @@ impl LedController {
     }
 
     pub fn read(&self, zone: LedZone) -> Result<LedState, LedError> {
+        self.with_session(|session| {
+            HeaderRegisters::read(zone, |register| {
+                self.read_register(session, register)
+                    .map_err(RegisterError::Io)
+            })
+            .map_err(|error| LedError::new(error.to_string()))
+        })
+    }
+
+    pub fn set_color(&self, zone: LedZone, color: RgbColor) -> Result<LedState, LedError> {
+        self.apply_single(zone, Some(color))
+    }
+
+    pub fn turn_off(&self, zone: LedZone) -> Result<LedState, LedError> {
+        self.apply_single(zone, None)
+    }
+
+    pub fn apply(&self, colors: &[(LedZone, Option<RgbColor>)]) -> Result<ApplyResult, LedError> {
+        self.with_session(|session| {
+            HeaderRegisters::apply(
+                colors,
+                |register| {
+                    self.read_register(session, register)
+                        .map_err(RegisterError::Io)
+                },
+                |register, value| {
+                    self.write_register(session, register, value)
+                        .map_err(RegisterError::Io)
+                },
+            )
+            .map_err(|error| LedError::new(error.to_string()))
+        })
+    }
+
+    fn apply_single(&self, zone: LedZone, color: Option<RgbColor>) -> Result<LedState, LedError> {
+        self.apply(&[(zone, color)])?
+            .into_iter()
+            .next()
+            .map(|(_, state)| state)
+            .ok_or_else(|| LedError::new("控制器事务没有返回灯区确认状态。"))
+    }
+
+    fn with_session<T>(
+        &self,
+        operation: impl FnOnce(&crate::pawnio::Session<'_>) -> Result<T, LedError>,
+    ) -> Result<T, LedError> {
         let _lock = SmbusLock::acquire().map_err(LedError::new)?;
         if is_vivid_running() {
             return Err(LedError::new("Vivid LED DJ 已启动。退出后可重新连接灯区。"));
@@ -142,12 +189,7 @@ impl LedController {
             .load_module(&session, &self.module)
             .map_err(LedError::new)?;
         self.verify_identity(&session)?;
-
-        HeaderRegisters::read(zone, |register| {
-            self.read_register(&session, register)
-                .map_err(RegisterError::Io)
-        })
-        .map_err(|error| LedError::new(error.to_string()))
+        operation(&session)
     }
 
     fn verify_identity(&self, session: &crate::pawnio::Session<'_>) -> Result<(), LedError> {
@@ -180,6 +222,24 @@ impl LedController {
             &operation,
         )?;
         byte_data_result(result[0])
+    }
+
+    fn write_register(
+        &self,
+        session: &crate::pawnio::Session<'_>,
+        register: u8,
+        value: u8,
+    ) -> Result<(), String> {
+        let request = write_request(register, value);
+        let mut result = [];
+        let operation = format!("写入灯控寄存器 0x{register:02X}");
+        self.pawnio.execute(
+            session,
+            "ioctl_smbus_xfer",
+            &request,
+            &mut result,
+            &operation,
+        )
     }
 }
 
@@ -221,6 +281,16 @@ fn read_request(register: u8) -> [u64; 4] {
         SMBUS_READ,
         u64::from(register),
         SMBUS_BYTE_DATA,
+    ]
+}
+
+fn write_request(register: u8, value: u8) -> [u64; 5] {
+    [
+        LED_CONTROLLER_ADDRESS,
+        SMBUS_WRITE,
+        u64::from(register),
+        SMBUS_BYTE_DATA,
+        u64::from(value),
     ]
 }
 
@@ -343,6 +413,12 @@ mod tests {
     fn read_request_uses_byte_data_read_at_the_lcd_address() {
         assert_eq!(read_request(0x97), [0x58, 1, 0x97, 2]);
         assert_eq!(read_request(0xA5), [0x58, 1, 0xA5, 2]);
+    }
+
+    #[test]
+    fn write_request_uses_byte_data_write_at_the_lcd_address() {
+        assert_eq!(write_request(0x97, 0x26), [0x58, 0, 0x97, 2, 0x26]);
+        assert_eq!(write_request(0xA5, 0xFF), [0x58, 0, 0xA5, 2, 0xFF]);
     }
 
     #[test]
