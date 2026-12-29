@@ -46,12 +46,20 @@ cargo build --workspace --release --locked --target x86_64-pc-windows-msvc
 
 单实例默认测试使用带进程号和递增编号的临时事件/互斥对象，覆盖重复启动唤醒、启动模式静默、监听只能注册一次以及所有者退出后重新创建。本机真实进程验证还覆盖了：首个 `--startup` 不创建窗口；重复启动返回 `0` 且不替换托盘所有者；普通重复启动让首个进程创建窗口；关闭窗口后第三次启动再次创建窗口。
 
-## 控制器只读读取准备
+## 控制器读写准备
 
-控制器读取需要 Windows x64、已安装的 PawnIO 2.2.0、管理员权限，以及放在 CLI 可执行文件同目录的官方签名模块 `SmbusPIIX4.bin`。模块来自 [PawnIO.Modules 0.2.12](https://github.com/namazso/PawnIO.Modules/releases/tag/0.2.12)，SHA-256 为 `91F9B4B1C39E3D399CE48477A89D8F6BD3E58A2241064A4DAEC3A1513DFF56E5`。仓库和默认构建不包含该二进制。
+控制器读写需要 Windows x64、已安装的 PawnIO 2.2.0、管理员权限，以及放在 CLI 可执行文件同目录的官方签名模块 `SmbusPIIX4.bin`。模块来自 [PawnIO.Modules 0.2.12](https://github.com/namazso/PawnIO.Modules/releases/tag/0.2.12)，SHA-256 为 `91F9B4B1C39E3D399CE48477A89D8F6BD3E58A2241064A4DAEC3A1513DFF56E5`。仓库和默认构建不包含该二进制。
 
 本机旧版保存的核验副本位于 `..\BiostarLedControl\artifacts\PawnIO\SmbusPIIX4.bin`，可复制到目标运行目录。真机读取前先退出 Vivid LED DJ 和其他 SMBus 播放源。
 
+```powershell
+.\BiostarLedControl.exe probe --controller
+.\BiostarLedControl.exe set --zone led-h1 --color FF8000
+.\BiostarLedControl.exe off --zone led-io
+```
+
+`set` 把所选灯区设为指定颜色的常亮模式，`off` 只清除所选灯区的启用位。两者均在同一把 SMBus 互斥锁和同一个 PawnIO 会话中完成预读、写入、写后读回和失败恢复，不读写用户的 `lighting.json`。`set` 的两个选项可以互换顺序，灯区 ID 忽略大小写，颜色必须是六位十六进制。
+
 ## 当前验证状态
 
-P0 工程初始化、离线测试、格式检查、Clippy 和 Release 构建已完成。普通权限下的 `probe`、帮助、参数错误和管理员权限错误路径可以验证。P1 已在目标主板上以管理员权限完成两轮双区只读比对：Rust 与旧版发布 DLL 的状态、模式和颜色一致，旧版进程、登录任务和正式配置未变。逐区读值、SHA-256 清单和零写调用边界见 [P1 验收记录](acceptance/p1-readonly-2026-12-29/README.md)。P2 完成模拟实现和本机窗口实测，仍待人工用鼠标逐一确认托盘左键、右键菜单、遮挡恢复和不同 DPI 下的键盘焦点。P4 现在满足进入实现的前置条件，真机写入仍须按计划逐区验收。
+P0 工程初始化、离线测试、格式检查、Clippy 和 Release 构建已完成。普通权限下的 `probe`、帮助、参数错误和管理员权限错误路径可以验证。P1 已在目标主板上以管理员权限完成两轮双区只读比对：Rust 与旧版发布 DLL 的状态、模式和颜色一致，旧版进程、登录任务和正式配置未变。逐区读值、SHA-256 清单和零写调用边界见 [P1 验收记录](acceptance/p1-readonly-2026-12-29/README.md)。P2 完成模拟实现和本机窗口实测，仍待人工用鼠标逐一确认托盘左键、右键菜单、遮挡恢复和不同 DPI 下的键盘焦点。P4 已实现 `set`、`off`、参数校验、保留位合并、写后确认和失败恢复，并通过离线测试；管理员真机写入仍须按计划逐区验收，不能由模拟结果替代。
