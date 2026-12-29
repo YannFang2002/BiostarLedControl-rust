@@ -11,8 +11,8 @@
 | Rust 工程根目录 | `D:\02_LocalWorkSpace\Project\BiostarLedControl\coding\BiostarLedControl-rust`，Rust 源码和测试数据均放在此目录内 |
 | C# 行为基线 | `..\BiostarLedControl`，提交 `1a95c9c1b96a63c3c029f4d5d936c5a865f9a647`，保留原仓库和发布包。下文 C# 文件路径均从该仓库根目录起算 |
 | 拟发布位置 | `..\..\outputs\BiostarLedControl-rust-win-x64\` 和同名 ZIP，独立于旧版 |
-| 已完成 | 本机工具链及依赖检查、临时 Rust x64 程序编译运行、C# 模拟寄存器及灯效测试、[4,000 帧参考数据](testdata/effects-v1.json)；P0 独立 Git 仓库、Cargo workspace、锁文件、检查脚本、离线测试；P1 帮助、`probe`、控制器只读封装及离线验收；P3 两区寄存器事务、故障注入、灯效和取色离线测试；P5 串行播放、双区帧合并、旧配置兼容和模拟退出测试 |
-| 尚未实施 | P1 管理员真机只读比对；P2 桌面原型；P4 可写 CLI；P5 真实设备联调；P6 桌面与托盘；P7 登录启动；P8 发布与切换 |
+| 已完成 | 本机工具链及依赖检查、临时 Rust x64 程序编译运行、C# 模拟寄存器及灯效测试、[4,000 帧参考数据](testdata/effects-v1.json)；P0 独立 Git 仓库、Cargo workspace、锁文件、检查脚本、离线测试；P1 帮助、`probe`、控制器只读封装及离线验收；P2 `egui + winit + egui-wgpu` 模拟桌面、直接窗口释放重建、托盘生命周期、中文/取色/预览/键盘测试和本机 125% DPI 资源记录；P3 两区寄存器事务、故障注入、灯效和取色离线测试；P5 串行播放、双区帧合并、旧配置兼容和模拟退出测试 |
+| 尚未实施 | P1 管理员真机只读比对；P2 人工托盘点击与多 DPI/遮挡验收；P4 可写 CLI；P5 真实设备联调；P6 真机桌面与单实例；P7 登录启动；P8 发布与切换 |
 
 本机核查时，Rust 与 Cargo 1.101.0 位于 `%USERPROFILE%\.cargo\bin`，MSVC 和 Windows SDK 可用。已确认 PawnIO 服务运行，`PawnIOLib.dll` 为 x64 2.2.0，头文件和所需导出齐全。现有两个模块副本的 SHA-256 均与旧版一致。这些检查仅能证明构建条件及依赖存在。
 
