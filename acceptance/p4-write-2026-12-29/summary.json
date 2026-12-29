@@ -1,0 +1,371 @@
+{
+  "checkedAtUtc": "2026-12-29T14:48:13.4568177+00:00",
+  "completedAtUtc": "2026-12-29T14:48:18.0413528+00:00",
+  "administrator": true,
+  "rustExecutable": "D:\\02_LocalWorkSpace\\Project\\BiostarLedControl\\coding\\BiostarLedControl-rust\\target\\x86_64-pc-windows-msvc\\release\\BiostarLedControl.exe",
+  "rustExecutableSha256": "9496A0530CBA8E628448B3116FD40034D6EB4CA8B32CC32813B12BF544FD4032",
+  "rustModuleSha256": "91F9B4B1C39E3D399CE48477A89D8F6BD3E58A2241064A4DAEC3A1513DFF56E5",
+  "baseline": {
+    "led-h1": {
+      "enabled": false,
+      "color": "AD91FF",
+      "mode": 129,
+      "solid": true
+    },
+    "led-io": {
+      "enabled": false,
+      "color": "4B1473",
+      "mode": 137,
+      "solid": true
+    }
+  },
+  "steps": [
+    {
+      "name": "h1-set-red",
+      "zone": "led-h1",
+      "arguments": [
+        "set",
+        "--zone",
+        "led-h1",
+        "--color",
+        "FF0000"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-h1 已设为常亮，颜色 #FF0000，模式 0x81。",
+      "rawCommandFile": "01-h1-set-red-command.txt",
+      "rawProbeFile": "01-h1-set-red-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": true,
+          "color": "FF0000",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": false,
+          "color": "4B1473",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    },
+    {
+      "name": "h1-set-green-swapped-order",
+      "zone": "led-h1",
+      "arguments": [
+        "set",
+        "--color",
+        "00FF00",
+        "--zone",
+        "led-h1"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-h1 已设为常亮，颜色 #00FF00，模式 0x81。",
+      "rawCommandFile": "02-h1-set-green-swapped-order-command.txt",
+      "rawProbeFile": "02-h1-set-green-swapped-order-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": true,
+          "color": "00FF00",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": false,
+          "color": "4B1473",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    },
+    {
+      "name": "h1-off-uppercase-zone",
+      "zone": "led-h1",
+      "arguments": [
+        "off",
+        "--zone",
+        "LED-H1"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-h1 已关闭，颜色 #00FF00，模式 0x81。",
+      "rawCommandFile": "03-h1-off-uppercase-zone-command.txt",
+      "rawProbeFile": "03-h1-off-uppercase-zone-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": false,
+          "color": "00FF00",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": false,
+          "color": "4B1473",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    },
+    {
+      "name": "h1-restore-color",
+      "zone": "led-h1",
+      "arguments": [
+        "set",
+        "--zone",
+        "led-h1",
+        "--color",
+        "AD91FF"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-h1 已设为常亮，颜色 #AD91FF，模式 0x81。",
+      "rawCommandFile": "04-h1-restore-color-command.txt",
+      "rawProbeFile": "04-h1-restore-color-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": true,
+          "color": "AD91FF",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": false,
+          "color": "4B1473",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    },
+    {
+      "name": "h1-restore-off",
+      "zone": "led-h1",
+      "arguments": [
+        "off",
+        "--zone",
+        "led-h1"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-h1 已关闭，颜色 #AD91FF，模式 0x81。",
+      "rawCommandFile": "05-h1-restore-off-command.txt",
+      "rawProbeFile": "05-h1-restore-off-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": false,
+          "color": "AD91FF",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": false,
+          "color": "4B1473",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    },
+    {
+      "name": "io-set-red-uppercase-zone",
+      "zone": "led-io",
+      "arguments": [
+        "set",
+        "--zone",
+        "LED-IO",
+        "--color",
+        "FF0000"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-io 已设为常亮，颜色 #FF0000，模式 0x89。",
+      "rawCommandFile": "06-io-set-red-uppercase-zone-command.txt",
+      "rawProbeFile": "06-io-set-red-uppercase-zone-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": false,
+          "color": "AD91FF",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": true,
+          "color": "FF0000",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    },
+    {
+      "name": "io-set-green-swapped-order",
+      "zone": "led-io",
+      "arguments": [
+        "set",
+        "--color",
+        "00FF00",
+        "--zone",
+        "led-io"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-io 已设为常亮，颜色 #00FF00，模式 0x89。",
+      "rawCommandFile": "07-io-set-green-swapped-order-command.txt",
+      "rawProbeFile": "07-io-set-green-swapped-order-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": false,
+          "color": "AD91FF",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": true,
+          "color": "00FF00",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    },
+    {
+      "name": "io-off",
+      "zone": "led-io",
+      "arguments": [
+        "off",
+        "--zone",
+        "led-io"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-io 已关闭，颜色 #00FF00，模式 0x89。",
+      "rawCommandFile": "08-io-off-command.txt",
+      "rawProbeFile": "08-io-off-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": false,
+          "color": "AD91FF",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": false,
+          "color": "00FF00",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    },
+    {
+      "name": "io-restore-color",
+      "zone": "led-io",
+      "arguments": [
+        "set",
+        "--zone",
+        "led-io",
+        "--color",
+        "4B1473"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-io 已设为常亮，颜色 #4B1473，模式 0x89。",
+      "rawCommandFile": "09-io-restore-color-command.txt",
+      "rawProbeFile": "09-io-restore-color-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": false,
+          "color": "AD91FF",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": true,
+          "color": "4B1473",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    },
+    {
+      "name": "io-restore-off",
+      "zone": "led-io",
+      "arguments": [
+        "off",
+        "--zone",
+        "led-io"
+      ],
+      "exitCode": 0,
+      "confirmation": "led-io 已关闭，颜色 #4B1473，模式 0x89。",
+      "rawCommandFile": "10-io-restore-off-command.txt",
+      "rawProbeFile": "10-io-restore-off-probe.txt",
+      "statesAfter": {
+        "led-h1": {
+          "enabled": false,
+          "color": "AD91FF",
+          "mode": 129,
+          "solid": true
+        },
+        "led-io": {
+          "enabled": false,
+          "color": "4B1473",
+          "mode": 137,
+          "solid": true
+        }
+      },
+      "otherZoneUnchanged": true,
+      "selectedModeUnchanged": true
+    }
+  ],
+  "metadataBefore": {
+    "capturedAtUtc": "2026-12-29T14:48:14.9197057+00:00",
+    "oldProcess": {
+      "id": 18124,
+      "startTime": "2026-12-29T09:43:33.9588609Z",
+      "path": "D:\\02_LocalWorkSpace\\Project\\BiostarLedControl\\outputs\\BiostarLedControl-win-x64\\BiostarLedControl.Desktop.exe",
+      "running": true
+    },
+    "formalConfigSha256": "FF6684A86F7F44EF86703EEC2049D0D28570CFBED0F8196DA75044AB7E6E9E20",
+    "oldCoreSha256": "24388F937B6A204F3F8D11CF8D53C881AEEF0302A5B98AF0BD6BBA692F26ED73",
+    "oldModuleSha256": "91F9B4B1C39E3D399CE48477A89D8F6BD3E58A2241064A4DAEC3A1513DFF56E5",
+    "scheduledTask": {
+      "name": "BiostarLedControl-{sid}",
+      "path": "\\",
+      "state": "Running",
+      "execute": "D:\\02_LocalWorkSpace\\Project\\BiostarLedControl\\outputs\\BiostarLedControl-win-x64\\BiostarLedControl.Desktop.exe",
+      "arguments": "--startup"
+    }
+  },
+  "metadataFinal": {
+    "capturedAtUtc": "2026-12-29T14:48:18.0394843+00:00",
+    "oldProcess": {
+      "id": 18124,
+      "startTime": "2026-12-29T09:43:33.9588609Z",
+      "path": "D:\\02_LocalWorkSpace\\Project\\BiostarLedControl\\outputs\\BiostarLedControl-win-x64\\BiostarLedControl.Desktop.exe",
+      "running": true
+    },
+    "formalConfigSha256": "FF6684A86F7F44EF86703EEC2049D0D28570CFBED0F8196DA75044AB7E6E9E20",
+    "oldCoreSha256": "24388F937B6A204F3F8D11CF8D53C881AEEF0302A5B98AF0BD6BBA692F26ED73",
+    "oldModuleSha256": "91F9B4B1C39E3D399CE48477A89D8F6BD3E58A2241064A4DAEC3A1513DFF56E5",
+    "scheduledTask": {
+      "name": "BiostarLedControl-{sid}",
+      "path": "\\",
+      "state": "Running",
+      "execute": "D:\\02_LocalWorkSpace\\Project\\BiostarLedControl\\outputs\\BiostarLedControl-win-x64\\BiostarLedControl.Desktop.exe",
+      "arguments": "--startup"
+    }
+  },
+  "primaryError": null,
+  "recovery": {
+    "attempted": false,
+    "status": "not-needed",
+    "restoredToBaseline": false
+  },
+  "success": true
+}

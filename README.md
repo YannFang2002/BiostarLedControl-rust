@@ -1,6 +1,6 @@
 # BiostarLedControl Rust 重写工程
 
-本目录是面向 BIOSTAR B650MP-E PRO、BIOS 5.41 的 Rust 重写工程。完整范围、阶段和验收标准见 [PLAN.md](PLAN.md)。当前完成 P0 工程基线、P1 只读 CLI 及管理员真机验收、P2 模拟桌面原型、P3 灯控核心和 P5 播放与配置核心。P4/P6–P8 以及真实设备联调尚未完成。
+本目录是面向 BIOSTAR B650MP-E PRO、BIOS 5.41 的 Rust 重写工程。完整范围、阶段和验收标准见 [PLAN.md](PLAN.md)。当前完成 P0 工程基线、P1 只读 CLI 及管理员真机验收、P2 模拟桌面原型、P3 灯控核心、P4 双区可写 CLI 与管理员真机读回验收，以及 P5 播放与配置核心。P6–P8 和桌面端真机联调仍在进行。
 
 ## 当前命令
 
@@ -9,9 +9,11 @@ BiostarLedControl
   probe                           显示主板、驱动和灯区状态
   probe --controller              读取两个灯区的控制器状态
   probe --controller --zone <id>   读取单个灯区的控制器状态
+  set --zone <id> --color <RRGGBB> 将单个灯区设为常亮颜色
+  off --zone <id>                  关闭单个灯区
 ```
 
-`probe` 只读取注册表、进程、驱动文件和驱动服务状态，不加载 PawnIO。`probe --controller` 会核对主板、BIOS、Vivid 进程、PawnIO 库、模块哈希和管理员权限，再通过 PawnIO 读取控制器。当前只提供只读命令，尚未实现 `set` 和 `off`。
+`probe` 只读取注册表、进程、驱动文件和驱动服务状态，不加载 PawnIO。`probe --controller` 会核对主板、BIOS、Vivid 进程、PawnIO 库、模块哈希和管理员权限，再通过 PawnIO 读取控制器。写入命令使用相同的设备检查。
 
 参数错误返回 `2`，硬件、权限或兼容检查失败返回 `3`。
 
@@ -62,4 +64,4 @@ cargo build --workspace --release --locked --target x86_64-pc-windows-msvc
 
 ## 当前验证状态
 
-P0 工程初始化、离线测试、格式检查、Clippy 和 Release 构建已完成。普通权限下的 `probe`、帮助、参数错误和管理员权限错误路径可以验证。P1 已在目标主板上以管理员权限完成两轮双区只读比对：Rust 与旧版发布 DLL 的状态、模式和颜色一致，旧版进程、登录任务和正式配置未变。逐区读值、SHA-256 清单和零写调用边界见 [P1 验收记录](acceptance/p1-readonly-2026-12-29/README.md)。P2 完成模拟实现和本机窗口实测，仍待人工用鼠标逐一确认托盘左键、右键菜单、遮挡恢复和不同 DPI 下的键盘焦点。P4 已实现 `set`、`off`、参数校验、保留位合并、写后确认和失败恢复，并通过离线测试；管理员真机写入仍须按计划逐区验收，不能由模拟结果替代。
+P0 工程初始化、离线测试、格式检查、Clippy 和 Release 构建已完成。普通权限下的 `probe`、帮助、参数错误和管理员权限错误路径可以验证。P1 已在目标主板上以管理员权限完成两轮双区只读比对：Rust 与旧版发布 DLL 的状态、模式和颜色一致，旧版进程、登录任务和正式配置未变。逐区读值、SHA-256 清单和零写调用边界见 [P1 验收记录](acceptance/p1-readonly-2026-12-29/README.md)。P2 完成模拟实现和本机窗口实测，仍待人工用鼠标逐一确认托盘左键、右键菜单、遮挡恢复和不同 DPI 下的键盘焦点。[P4 管理员真机记录](acceptance/p4-write-2026-12-29/README.md)包含 10 步写入及 13 次双区读回，两个灯区均已恢复原色、原模式和关闭状态。可用 scripts/verify-p4.ps1 离线复核。实际发光效果尚未目视确认。

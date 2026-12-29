@@ -1,0 +1,17 @@
+{
+  "checkedAtUtc": "2026-12-29T14:48:13.4568177+00:00",
+  "states": {
+    "led-h1": {
+      "enabled": false,
+      "color": "AD91FF",
+      "mode": 129,
+      "solid": true
+    },
+    "led-io": {
+      "enabled": false,
+      "color": "4B1473",
+      "mode": 137,
+      "solid": true
+    }
+  }
+}

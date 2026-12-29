@@ -1,0 +1,6 @@
+command: BiostarLedControl.exe set --zone led-h1 --color FF0000
+exitCode: 0
+--- stdout ---
+led-h1 已设为常亮，颜色 #FF0000，模式 0x81。
+
+--- stderr ---

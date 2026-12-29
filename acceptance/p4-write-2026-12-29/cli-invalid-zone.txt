@@ -1,0 +1,12 @@
+command: BiostarLedControl.exe off --zone unknown
+exitCode: 2
+--- stdout ---
+
+--- stderr ---
+未知灯区“unknown”。可用灯区：led-h1, led-io。
+BiostarLedControl
+  probe                           显示主板、驱动和灯区状态
+  probe --controller              读取两个灯区的控制器状态
+  probe --controller --zone <id>   读取单个灯区的控制器状态
+  set --zone <id> --color <RRGGBB> 将单个灯区设为常亮颜色
+  off --zone <id>                   关闭单个灯区

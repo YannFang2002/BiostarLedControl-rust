@@ -1,0 +1,11 @@
+command: BiostarLedControl.exe --help
+exitCode: 0
+--- stdout ---
+BiostarLedControl
+  probe                           显示主板、驱动和灯区状态
+  probe --controller              读取两个灯区的控制器状态
+  probe --controller --zone <id>   读取单个灯区的控制器状态
+  set --zone <id> --color <RRGGBB> 将单个灯区设为常亮颜色
+  off --zone <id>                   关闭单个灯区
+
+--- stderr ---

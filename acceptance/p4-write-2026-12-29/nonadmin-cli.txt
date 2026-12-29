@@ -1,0 +1,5 @@
+help_exit=0
+invalid_color_exit=2
+invalid_zone_exit=2
+non_admin_set_exit=3
+led-h1 操作失败：PawnIO 灯控需要以管理员身份运行。

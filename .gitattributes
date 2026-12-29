@@ -1,0 +1,3 @@
+# Keep archived evidence byte-for-byte reproducible on Windows checkouts.
+acceptance/** text eol=lf
+*.rs text eol=lf

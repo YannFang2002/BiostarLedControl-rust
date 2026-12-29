@@ -1,0 +1,17 @@
+command: BiostarLedControl.exe probe --controller
+exitCode: 0
+--- stdout ---
+主板：BIOSTAR Group B650MP-E PRO
+BIOS：5.41
+目标型号：B650MP-E PRO（匹配）
+Vivid 安装目录的驱动：与核验过签名的 10.0.1808.0800 样本一致。
+安装目录中的驱动路径：C:\Program Files (x86)\BIOSTAR\VividLEDDJ\BS_LED64.sys
+BS_LED 驱动服务：正在运行
+BS_LED 配置的映像路径：\??\C:\WINDOWS\system32\drivers\BS_LED64.sys
+BS_LED 映像文件：与核验过签名的 10.0.1808.0800 样本一致。
+Vivid LED DJ：未运行
+灯区：RGB 接头 1（led-h1）、I/O 灯区（led-io）
+led-h1 读回状态为关闭，颜色 #AD91FF，模式 0x81。
+led-io 读回状态为开启，颜色 #FF0000，模式 0x89。
+
+--- stderr ---

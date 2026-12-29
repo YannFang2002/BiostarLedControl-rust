@@ -1,0 +1,6 @@
+command: BiostarLedControl.exe off --zone LED-H1
+exitCode: 0
+--- stdout ---
+led-h1 已关闭，颜色 #00FF00，模式 0x81。
+
+--- stderr ---

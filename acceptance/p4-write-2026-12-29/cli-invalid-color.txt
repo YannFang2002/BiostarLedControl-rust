@@ -1,0 +1,12 @@
+command: BiostarLedControl.exe set --zone led-h1 --color XYZ
+exitCode: 2
+--- stdout ---
+
+--- stderr ---
+颜色“XYZ”无效。需要六位十六进制 RGB 颜色。
+BiostarLedControl
+  probe                           显示主板、驱动和灯区状态
+  probe --controller              读取两个灯区的控制器状态
+  probe --controller --zone <id>   读取单个灯区的控制器状态
+  set --zone <id> --color <RRGGBB> 将单个灯区设为常亮颜色
+  off --zone <id>                   关闭单个灯区
