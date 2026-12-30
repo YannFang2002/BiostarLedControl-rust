@@ -1,75 +1,256 @@
-# BiostarLedControl Rust 重写工程
+# BiostarLedControl Rust
 
-本目录是面向 BIOSTAR B650MP-E PRO、BIOS 5.41 的 Rust 重写工程。完整范围、阶段和验收标准见 [PLAN.md](PLAN.md)。当前完成 P0 工程基线、P1 只读 CLI 及管理员真机验收、P2 模拟桌面原型、P3 灯控核心、P4 双区可写 CLI 与管理员真机读回验收，以及 P5 播放与配置核心。P6–P8 和桌面端真机联调仍在进行。
+BiostarLedControl Rust 是 Biostar 主板灯光客户端的原生 Rust 重写工程，面向 Windows 11 x64 和 BIOSTAR B650MP-E PRO（BIOS 5.41）。它提供命令行控制、桌面控制、灯效播放、旧配置兼容、系统托盘和登录后恢复，并保留旧版客户端的硬件行为与 lighting.json 格式。
 
-## 当前命令
+工程移除了 .NET、WPF 和 WebView 运行依赖。硬件访问仍使用官方 PawnIO 运行时和 PawnIO.Modules 的签名 SMBus 模块。
 
-```text
-BiostarLedControl
-  probe                           显示主板、驱动和灯区状态
-  probe --controller              读取两个灯区的控制器状态
-  probe --controller --zone <id>   读取单个灯区的控制器状态
-  set --zone <id> --color <RRGGBB> 将单个灯区设为常亮颜色
-  off --zone <id>                  关闭单个灯区
-```
+## 项目状态
 
-`probe` 只读取注册表、进程、驱动文件和驱动服务状态，不加载 PawnIO。`probe --controller` 会核对主板、BIOS、Vivid 进程、PawnIO 库、模块哈希和管理员权限，再通过 PawnIO 读取控制器。写入命令使用相同的设备检查。
+P0 到 P6 的代码和隔离验收已经执行。Rust 核心、CLI、桌面端、灯效、配置、播放、托盘、单实例、错误回滚、登录自启管理和便携包脚本已经完成。
 
-参数错误返回 `2`，硬件、权限或兼容检查失败返回 `3`。
+P1 已完成管理员只读双区比对。P4 已完成管理员逐区写入、读回、恢复和退出码验收。P5 和 P6 的长测、配置互读、故障注入、UI 截图和性能对比使用内存模拟设备，并在报告中明确标注。
 
-## P2 桌面原型
+真实灯具人工目视确认、真实设备动态长测、人工托盘点击、注销登录、正式任务迁移和正式切换仍需要在目标环境中确认。模拟证据不会替代这些项目。
 
-```powershell
-cargo run -p biostar-led-control-desktop
-cargo run -p biostar-led-control-desktop -- --startup
-```
+完整验收报告见 [P6 性能、UI、功能对比](acceptance/p6-comparison-2026-12-30/README.md)。实施计划见 [PLAN.md](PLAN.md)。
 
-桌面原型使用直接 `egui + winit + egui-wgpu`，没有隐藏的 eframe 主窗口。主线程只负责托盘和窗口事件，灯光播放继续由 `led-runtime` 的专用线程持有模拟设备。主窗口打开时才创建渲染设备、交换链、字体纹理和窗口对象；关闭窗口会丢弃整个 `WindowView`，托盘、草稿、模拟配置和后台播放保留。托盘左键和“打开灯控”菜单重建窗口，右键菜单提供退出。托盘和全局事件处理器在进程内只创建或设置一次。
+## 主要能力
 
-原型另用当前用户命名的事件和互斥对象实现单实例。名称属于独立的 Rust 原型作用域，不会压制仍运行的旧 C# 客户端。已有实例收到普通重复启动时显示并激活已有窗口；重复的 `--startup` 静默退出。命名对象和监听线程只有一个所有者，退出时等待监听线程结束。
+### 硬件与控制器
 
-界面包含两灯区侧栏、八种灯效、五档速度、动态灯条预览、HSV 色板、HEX 输入、六个原有预设色、恢复/关灯/应用操作和设置页。预览由可见窗口每 33 ms 驱动，静态灯效、最小化、遮挡和关闭窗口时停止。编辑和预览只改桌面草稿，模拟设备在点击应用或关灯后才变化。`Ctrl+Enter` 应用，`F5` 读取；HEX 输入框、下拉框和滑块使用 egui 的键盘焦点与辅助功能树。
+- 读取主板、BIOS、Vivid LED DJ、PawnIO、BS_LED 服务和驱动文件状态
+- 读取 RGB 接头 1（led-h1）和 I/O 灯区（led-io）
+- 保留共享开关寄存器中的无关位
+- 对整帧操作执行预读、修改、写入、读回确认和失败回滚
+- 失败后停止播放，阻止盲目连续写入
+- 相同灯光帧不产生重复寄存器写入
+- 使用 SMBus 互斥锁和专用播放线程串行化硬件操作
 
-中文使用本机 `Microsoft YaHei` 系统字体，缺少该字体时回退到 egui 默认字体，不会把 Windows 字体文件收入仓库。模拟配置固定写到 `%LOCALAPPDATA%\BiostarLedControl\prototype\lighting.json`；测试或隔离运行可用 `BIOSTAR_LED_PROTOTYPE_CONFIG` 指向临时文件。原型不带管理员清单，不加载 PawnIO，也不读写正式 `lighting.json`。
+### 灯效与桌面端
 
-本机 125% DPI 的 Release 实测中，窗口打开约占用 389 MB 工作集、540 MB 私有内存，关闭后延迟回收并稳定在约 120 MB 工作集、204 MB 私有内存；只有托盘的 `--startup` 约 16 MB 工作集、2.8 MB 私有内存。窗口句柄归零，工作集和私有内存分别下降约 69% 和 62%，GPU 后端线程和驱动分配仍驻留。这个峰值明显高于传统原生控件，P6 真机联调前要继续检查多显示器缩放和长时间重建；当前保留 wgpu，因为销毁后确实释放窗口、交换链和绘制状态，中文、预览和重建边界均满足原型。
+- 常亮、呼吸、慢闪、心跳、烛光、彩虹、极光和暮色
+- 速度 1 到 5 档，两个灯区动态帧合并成一次事务
+- 中文深色界面、两个灯区侧栏、HSV 色板、HEX 输入和六个预设色
+- 应用、关灯、恢复、后台播放、托盘和单实例唤醒
+- F5 读取灯区，Ctrl+Enter 应用灯效，色板方向键以 2.5% 步进调节
+- AccessKit 辅助功能树
+- DirectX 11 硬件渲染，必要时回退到 WARP
 
-## 构建与离线检查
+### 配置与登录自启
 
-```powershell
-$env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"
+- 继续使用 %LOCALAPPDATA%/BiostarLedControl/lighting.json
+- 兼容旧版灯区名称、枚举名称、大小写和数字字符串速度
+- 单个损坏灯区不会阻止另一个有效灯区恢复
+- 配置使用临时文件、刷盘和原子替换
+- 登录自启通过 Windows Task Scheduler COM 管理
+- 任务使用 --startup、10 秒登录延迟、当前用户和最高可用权限
+- 同名陌生任务和路径变化时保留原任务，迁移需要第二次确认
+
+## 工程结构
+
+~~~text
+BiostarLedControl-rust/
+├── crates/led-core       颜色、灯区、寄存器事务和灯效纯函数
+├── crates/led-runtime    播放队列、时钟、配置和设备抽象
+├── crates/led-win        PawnIO、Windows 诊断、托盘和任务计划
+├── apps/cli              BiostarLedControl.exe
+├── apps/desktop          BiostarLedControl.Desktop.exe
+├── assets                应用图标
+├── testdata              版本化灯效参考数据
+├── acceptance            P1、P4 和 P6 验收记录
+├── scripts               检查、QA、打包和恢复脚本
+├── Cargo.toml
+├── Cargo.lock
+├── PLAN.md
+└── README.md
+~~~
+
+核心灯效、配置和寄存器事务不依赖真实硬件，可以在普通权限和离线环境下测试。Windows API 和 PawnIO 的不安全代码集中在平台封装中。
+
+## 系统要求
+
+开发环境需要 Windows 11 x64、Rust stable、x86_64-pc-windows-msvc target、Visual Studio MSVC、Windows SDK 和 PowerShell 7。当前验证工具链为 rustc 1.101.0。
+
+运行控制器需要 Windows 11 x64、BIOSTAR B650MP-E PRO、BIOS 5.41、官方 PawnIO、管理员权限，并且必须退出 Vivid LED DJ 和其它 SMBus 灯光控制程序。
+
+## 构建
+
+~~~powershell
+$env:Path = "$env:USERPROFILE/.cargo/bin;$env:Path"
 cargo build --workspace --release --locked --target x86_64-pc-windows-msvc
-.\scripts\check.ps1
-```
+~~~
 
-`scripts\check.ps1` 依次运行格式检查、Clippy、工作区测试和 Release 构建。默认测试只使用内存里的寄存器替身，不访问 SMBus、灯控寄存器、用户配置或登录任务。
+CLI 文件名是 BiostarLedControl.exe。桌面端在 Cargo 目录中的内部文件名是 biostar-led-control-desktop.exe，发布脚本会将它命名为 BiostarLedControl.Desktop.exe。
 
-当前测试覆盖 4,000 帧灯效参考数据、寄存器写入顺序与故障回滚、CLI 参数和退出码、兼容性判断、PawnIO 返回结果校验，以及串行播放、双区帧合并、慢设备和失败路径、旧配置读写及退出等待。桌面测试覆盖草稿隔离、HEX/HSV、预设色、33 ms 预览、键盘快捷键和托盘/窗口所有权。播放、配置和桌面测试只使用模拟设备、临时目录或无窗口 egui。
+隔离模拟构建不会加载 PawnIO，也不会访问正式配置或 SMBus。
 
-单实例默认测试使用带进程号和递增编号的临时事件/互斥对象，覆盖重复启动唤醒、启动模式静默、监听只能注册一次以及所有者退出后重新创建。本机真实进程验证还覆盖了：首个 `--startup` 不创建窗口；重复启动返回 `0` 且不替换托盘所有者；普通重复启动让首个进程创建窗口；关闭窗口后第三次启动再次创建窗口。
+~~~powershell
+$env:CARGO_TARGET_DIR = "$(Get-Location)/target-simulation"
+cargo build -p biostar-led-control-desktop --features simulation-only --release --locked --offline --target x86_64-pc-windows-msvc
+~~~
 
-## 控制器读写准备
+模拟配置可以通过 BIOSTAR_LED_PROTOTYPE_CONFIG 指向独立的绝对路径。QA 脚本会设置 BIOSTAR_LED_QA_MODE=benchmark 并使用隔离目录。
 
-控制器读写需要 Windows x64、已安装的 PawnIO 2.2.0、管理员权限，以及放在 CLI 可执行文件同目录的官方签名模块 `SmbusPIIX4.bin`。模块来自 [PawnIO.Modules 0.2.12](https://github.com/namazso/PawnIO.Modules/releases/tag/0.2.12)，SHA-256 为 `91F9B4B1C39E3D399CE48477A89D8F6BD3E58A2241064A4DAEC3A1513DFF56E5`。仓库和默认构建不包含该二进制。
+## CLI 使用
 
-本机旧版保存的核验副本位于 `..\BiostarLedControl\artifacts\PawnIO\SmbusPIIX4.bin`，可复制到目标运行目录。真机读取前先退出 Vivid LED DJ 和其他 SMBus 播放源。
+### 帮助和诊断
 
-```powershell
+~~~powershell
+.\BiostarLedControl.exe --help
+.\BiostarLedControl.exe probe
+~~~
+
+probe 只读取主板、注册表、进程、驱动文件和服务状态，不加载 PawnIO，也不访问灯控寄存器。
+
+### 读取控制器
+
+~~~powershell
 .\BiostarLedControl.exe probe --controller
+.\BiostarLedControl.exe probe --controller --zone led-h1
+.\BiostarLedControl.exe probe --controller --zone led-io
+~~~
+
+### 应用常亮颜色和关灯
+
+~~~powershell
 .\BiostarLedControl.exe set --zone led-h1 --color FF8000
+.\BiostarLedControl.exe set --color 00FF80 --zone led-io
 .\BiostarLedControl.exe off --zone led-io
-```
+~~~
 
-`set` 把所选灯区设为指定颜色的常亮模式，`off` 只清除所选灯区的启用位。两者均在同一把 SMBus 互斥锁和同一个 PawnIO 会话中完成预读、写入、写后读回和失败恢复，不读写用户的 `lighting.json`。`set` 的两个选项可以互换顺序，灯区 ID 忽略大小写，颜色必须是六位十六进制。
+灯区 ID 不区分大小写。颜色必须是六位十六进制值，不接受带井号的形式。set 和 off 只修改指定灯区，并在写入后读回确认。
 
-## 当前验证状态
+| 退出码 | 含义 |
+| ---: | --- |
+| 0 | 命令成功 |
+| 2 | 参数或命令格式错误 |
+| 3 | 权限、硬件、驱动、兼容性或读回确认失败 |
 
-P0 工程初始化、离线测试、格式检查、Clippy 和 Release 构建已完成。普通权限下的 `probe`、帮助、参数错误和管理员权限错误路径可以验证。P1 已在目标主板上以管理员权限完成两轮双区只读比对：Rust 与旧版发布 DLL 的状态、模式和颜色一致，旧版进程、登录任务和正式配置未变。逐区读值、SHA-256 清单和零写调用边界见 [P1 验收记录](acceptance/p1-readonly-2026-12-29/README.md)。P2 完成模拟实现和本机窗口实测，仍待人工用鼠标逐一确认托盘左键、右键菜单、遮挡恢复和不同 DPI 下的键盘焦点。[P4 管理员真机记录](acceptance/p4-write-2026-12-29/README.md)包含 10 步写入及 13 次双区读回，两个灯区均已恢复原色、原模式和关闭状态。可用 scripts/verify-p4.ps1 离线复核。实际发光效果尚未目视确认。
+CLI 不读取或修改桌面配置，也不会启动桌面窗口。
 
-## 当前交付状态（2026-12-30）
+## 桌面端使用
 
-Rust 客户端核心、CLI、桌面窗口、原生 DirectX 11 渲染、托盘、单实例、旧配置兼容、COM 登录自启读写、错误回滚和便携包已完成。性能、UI 和功能对比记录位于 acceptance/p6-comparison-2026-12-30/README.md。便携包位于 ../../outputs/BiostarLedControl-rust-win-x64/，没有替换旧版正式目录。
+~~~powershell
+.\BiostarLedControl.Desktop.exe
+.\BiostarLedControl.Desktop.exe --zone led-h1
+.\BiostarLedControl.Desktop.exe --startup
+~~~
 
-最新构建在隔离内存设备上验证了静态零周期写入、双区播放串行化、20 次窗口开关、配置互读、损坏配置隔离和写入失败后的重新读取。P1/P4 的管理员真机证据保持在原目录。真实灯具目视观察、真实设备动态长测、人工托盘点击、真实登录注销和正式任务迁移仍是待用户确认的项目，不能用模拟结果代替。
+普通启动打开主窗口并读取灯区。--zone 指定初始灯区。--startup 只建立托盘并恢复已保存的两个灯区，不主动打开窗口。
 
-本会话环境禁止创建自动化保活任务。仓库提供 CONTINUATION.md 和 scripts/continue-check.ps1 作为异常中断后的人工恢复检查点，不表示已经注册后台保活。
+点击应用灯效后才会写入硬件。编辑颜色、选择灯效和预览只修改当前草稿。关闭窗口会保留草稿、托盘和后台播放。右键托盘图标可以打开窗口或退出程序。
+
+## 配置格式
+
+文件位置为 %LOCALAPPDATA%/BiostarLedControl/lighting.json。
+
+~~~json
+{
+  "led-h1": {
+    "enabled": true,
+    "effect": "Breathe",
+    "color": "FF0000",
+    "speed": 3
+  },
+  "led-io": {
+    "enabled": false,
+    "effect": "Sunset",
+    "color": "AD91FF",
+    "speed": 5
+  }
+}
+~~~
+
+enabled 表示灯区是否开启。effect 使用旧版枚举名。color 使用六位大写 RGB。speed 范围为 1 到 5。未知灯区会被忽略。损坏条目会产生警告，完整损坏文件会保留原文件并阻止覆盖保存。
+
+## 硬件模块和安全边界
+
+官方 PawnIO.Modules 0.2.12 的 SmbusPIIX4.bin 必须由用户单独安装或放入发布包。模块来源是 [PawnIO.Modules 0.2.12](https://github.com/namazso/PawnIO.Modules/releases/tag/0.2.12)，SHA-256 为 91F9B4B1C39E3D399CE48477A89D8F6BD3E58A2241064A4DAEC3A1513DFF56E5。
+
+仓库默认不包含该二进制。正式发布包会核对模块哈希，并在 licenses/PawnIO.Modules-COPYING.txt 提供许可文本。PawnIO 驱动和 PawnIOLib.dll 由官方 PawnIO 安装提供，不由本工程复制或替换。
+
+硬件访问必须满足目标主板和 BIOS 匹配、Vivid LED DJ 未运行、具备管理员权限、PawnIO 库和模块通过路径及 SHA-256 核对。所有 SMBus 读写在同一把互斥锁和播放线程内完成。写入失败或读回不一致时停止播放并尝试恢复寄存器快照。
+
+## 测试与验收
+
+快速离线检查：
+
+~~~powershell
+.\scripts\check.ps1
+~~~
+
+脚本依次运行格式检查、workspace Clippy、workspace 测试和 Release 构建。默认测试不访问真实 SMBus、灯控寄存器、正式配置或登录任务。
+
+单独运行检查：
+
+~~~powershell
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked --offline -- -D warnings
+cargo test --workspace --locked --offline
+cargo build --workspace --release --locked --offline --target x86_64-pc-windows-msvc
+~~~
+
+测试覆盖 4,000 帧灯效参考数据、寄存器顺序与回滚、CLI 退出码、兼容性判断、旧配置读写、播放并发、慢设备、单实例、窗口重建、HEX/HSV、键盘快捷键和任务 XML 只读校验。
+
+桌面性能和 UI 脚本位于 scripts/qa。
+
+~~~powershell
+.\scripts\qa\build-reference.ps1
+.\scripts\qa\screens.ps1
+.\scripts\qa\measure-desktop.ps1
+.\scripts\verify-p4.ps1
+~~~
+
+P1 记录位于 [acceptance/p1-readonly-2026-12-29](acceptance/p1-readonly-2026-12-29/README.md)。P4 记录位于 [acceptance/p4-write-2026-12-29](acceptance/p4-write-2026-12-29/README.md)。P6 对比位于 [acceptance/p6-comparison-2026-12-30](acceptance/p6-comparison-2026-12-30/README.md)。
+
+## 性能摘要
+
+两个版本使用同一台 Windows 11 x64 机器、同一套内存寄存器和隔离配置。每个场景预热 12 秒，采样 30 秒。
+
+| 场景 | C# 工作集 | Rust 工作集 | C# 私有工作集 | Rust 私有工作集 |
+| --- | ---: | ---: | ---: | ---: |
+| 静态托盘 | 72.18 MiB | 13.92 MiB | 11.87 MiB | 1.54 MiB |
+| 静态窗口 | 148.21 MiB | 50.65 MiB | 47.83 MiB | 22.78 MiB |
+| 关闭窗口 | 149.46 MiB | 26.72 MiB | 47.82 MiB | 3.86 MiB |
+| 动态托盘 | 74.82 MiB | 13.92 MiB | 13.36 MiB | 1.52 MiB |
+| 动态窗口 | 152.88 MiB | 52.82 MiB | 47.49 MiB | 24.83 MiB |
+
+Rust 的 30 分钟内存模拟长测完成 9,378 次双区事务，最大并发为 1，慢事务后最短间隔 366 ms，退出时没有在途事务。完整数据和限制见 P6 报告。
+
+## 便携包
+
+~~~powershell
+.\scripts\package.ps1
+~~~
+
+脚本会在 outputs/BiostarLedControl-rust-win-x64 生成目录和 ZIP，并保护已经存在的同名输出。打包过程会检查入口文件、PawnIO 模块哈希、桌面管理员和 DPI 清单、CLI 权限清单、PE 依赖、许可证文件和载荷 SHA256SUMS。
+
+发布包不包含正式用户配置，不会覆盖旧版发布目录。当前发布包和 ZIP 的哈希、文件数和验收记录见 P6 报告。
+
+## 迁移、回退和恢复
+
+Rust 包应与旧版保持在不同目录。正式切换前备份 lighting.json、旧版登录任务 XML、启用状态、动作路径、参数和两个灯区的读回状态。
+
+出现读回不一致、配置无法兼容、重复控制进程、登录任务异常或无法确认恢复状态时，应先退出 Rust 并保留故障现场。恢复配置文件和任务定义不会自动恢复硬件灯效，必须重新读取两个灯区并单独核对灯具状态。
+
+如果会话异常中断，可以先阅读 [CONTINUATION.md](CONTINUATION.md)，再执行 scripts/continue-check.ps1。该检查点是人工恢复工具，不是系统后台保活任务。
+
+## 许可证和第三方依赖
+
+Rust 依赖版本固定在 Cargo.lock。发布包的 licenses 目录包含 PawnIO 模块许可、Rust 依赖声明以及 egui 默认字体所需的字体许可文本。发布包没有复制 Windows 系统中文字体，桌面端只读映射本机字体文件。
+
+使用或重新分发 PawnIO 模块前，应同时遵守官方 PawnIO 和 PawnIO.Modules 的许可条件。
+
+## 开发约定
+
+1. 保持 Rust 工程与相邻旧 C# 仓库分离。
+2. 新测试默认使用内存设备和临时配置。
+3. 默认测试、构建和打包脚本不访问正式硬件、正式配置或正式登录任务。
+4. 修改寄存器事务时补充写入顺序、保留位和回滚测试。
+5. 修改 UI 时重新生成主窗口、最小窗口和设置页截图。
+6. 真机操作保留读回和恢复证据，并区分设备读回与灯具目视观察。
+7. 提交前运行 scripts/check.ps1 和 git diff --check。
+
+## 仓库
+
+GitHub 仓库地址为 [YannFang2002/BiostarLedControl-rust](https://github.com/YannFang2002/BiostarLedControl-rust)。默认分支为 master。
