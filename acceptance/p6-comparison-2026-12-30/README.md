@@ -6,7 +6,7 @@
 
 脚本为 scripts/qa/measure-desktop.ps1。每个场景预热 12 秒，采样 30 秒，每秒读取进程 CPU、工作集、PSAPI 私有工作集、私有提交、句柄和线程。CPU 百分比按 16 个逻辑处理器归一化。动态场景的帧数受采样调度影响，重点用于比较资源占用和是否出现并发、积压或静态写入。
 
-原始数据见 [desktop-fixed.json](../../artifacts/qa/desktop-fixed.json)。
+原始数据见 [desktop-fixed.json](desktop-fixed.json)。
 
 | 版本与场景 | 启动到 ready ms | 唤醒到窗口 ms | 平均工作集 MiB | 平均私有工作集 MiB | CPU % | 事务数 | 寄存器写入 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -38,13 +38,11 @@
 | 可访问性 | egui-winit 已初始化 AccessKit，色板、滑块、HEX 输入和按钮提供名称或标签。完整的 Narrator 实机逐项朗读仍未完成 |
 | 键盘 | F5 读取、Ctrl+Enter 应用、色板方向键 2.5% 步进有单元测试。真实键盘焦点路径没有替代人工验收 |
 
-![Rust 主窗口](../../artifacts/qa/Rust-native.png)
-
-![C# 对照窗口](../../artifacts/qa/Csharp-native.png)
-
-![Rust 最小窗口](../../artifacts/qa/Rust-minimum.png)
-
-![Rust 设置页](../../artifacts/qa/Rust-settings.png)
+| Rust 主窗口 | C# / WPF 对照窗口 |
+| :---: | :---: |
+| [![Rust 主窗口，RGB 接头 1 常亮，颜色为 #AD91FF](../../docs/images/lighting.png)](../../docs/images/lighting.png) | [![同一灯区和颜色在 C# 对照窗口中的显示](../../docs/images/wpf-reference.png)](../../docs/images/wpf-reference.png) |
+| **Rust 最小窗口** | **Rust 设置页** |
+| [![最小窗口下的色板、预览、状态卡和操作按钮](../../docs/images/compact.png)](../../docs/images/compact.png) | [![模拟模式下的登录启动说明和两个灯区的播放状态](../../docs/images/settings.png)](../../docs/images/settings.png) |
 
 ## 功能矩阵
 

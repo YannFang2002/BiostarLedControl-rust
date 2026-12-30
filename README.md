@@ -4,6 +4,18 @@ BiostarLedControl Rust 是 Biostar 主板灯光客户端的原生 Rust 重写工
 
 工程移除了 .NET、WPF 和 WebView 运行依赖。硬件访问仍使用官方 PawnIO 运行时和 PawnIO.Modules 的签名 SMBus 模块。
 
+## 界面预览
+
+在左侧选择灯区，用色板、预设色或 HEX 值调色。下图中，RGB 接头 1 已应用淡紫色常亮灯效（`#AD91FF`）。
+
+[![Rust 主窗口，左侧选择 RGB 接头 1，中间预览淡紫色灯条，右侧为 HSV 色板和 HEX 输入框](docs/images/lighting.png)](docs/images/lighting.png)
+
+| I/O 灯区 · 彩虹循环 | 设置 · 双区后台播放 |
+| :---: | :---: |
+| [![五档速度下，I/O 灯区的预览灯条随彩虹循环变色，HEX 值同步更新](docs/images/rainbow.webp)](docs/images/rainbow.webp) | [![设置页显示 RGB 接头 1 正在播放极光，I/O 灯区正在播放彩虹循环](docs/images/background-effects.png)](docs/images/background-effects.png) |
+
+以上画面录自 Rust 桌面端的模拟模式。点击图片可查看原图，也可以查看 [Rust 与 C# 界面对比](acceptance/p6-comparison-2026-12-30/README.md#ui-对比)。
+
 ## 项目状态
 
 P0 到 P6 的代码和隔离验收已经执行。Rust 核心、CLI、桌面端、灯效、配置、播放、托盘、单实例、错误回滚、登录自启管理和便携包脚本已经完成。
